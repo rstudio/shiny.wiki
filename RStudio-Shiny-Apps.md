@@ -9,3 +9,4 @@ This page lists Shiny Apps created by RStudio users. The idea for this wiki page
 |[gridSVG](http://glimmer.rstudio.com/timelyportfolio/shiny-grid-svg/) | [Source](https://github.com/timelyportfolio/shiny-grid-svg) |
 | [GBIF API](http://glimmer.rstudio.com/ropensci/rgbif/) | [Source]() |
 | [NHS Trust Site Explorer](http://glimmer.rstudio.com/psychemedia/nhssitrep/) | [Source]() |
+| [VertNet API](http://glimmer.rstudio.com/ropensci/rvertnet/) | [Source]() |
