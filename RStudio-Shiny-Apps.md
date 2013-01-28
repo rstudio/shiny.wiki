@@ -7,3 +7,5 @@ This page lists Shiny Apps created by RStudio users. The idea for this wiki page
 |[D3 Barchart](http://glimmer.rstudio.com/timelyportfolio/shiny-d3-plot/) | [Source](https://github.com/timelyportfolio/shiny-d3-plot) |
 |[D3 Portfolio Accordion](http://glimmer.rstudio.com/timelyportfolio/shiny-d3-accordion-portfolio/) | [Source](https://github.com/timelyportfolio/shiny-d3-accordion-portfolio) |
 |[gridSVG](http://glimmer.rstudio.com/timelyportfolio/shiny-grid-svg/) | [Source](https://github.com/timelyportfolio/shiny-grid-svg) |
+| [GBIF API](http://glimmer.rstudio.com/ropensci/rgbif/) | [Source]() |
+| [NHS Trust Site Explorer(http://glimmer.rstudio.com/psychemedia/nhssitrep/) | [Source]() |
