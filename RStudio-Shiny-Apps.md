@@ -10,13 +10,11 @@ This page lists Shiny Apps created by RStudio users. The idea for this wiki page
 | [GBIF API](http://glimmer.rstudio.com/ropensci/rgbif/) | [Source]() |
 | [NHS Trust Site Explorer](http://glimmer.rstudio.com/psychemedia/nhssitrep/) | [Source]() |
 | [VertNet API](http://glimmer.rstudio.com/ropensci/rvertnet/) | [Source]() |
+| [Financial](http://glimmer.rstudio.com/winston/stocks/) | [Source]() |
+| [Models](http://glimmer.rstudio.com/winston/heightweight/) | [Source]() |
+| [Animation](http://glimmer.rstudio.com/winston/illusion/) | [Source]() |
 
-more apps here-
-
-
-    http://glimmer.rstudio.com/winston/stocks/ (Financial)
-    http://glimmer.rstudio.com/winston/heightweight/ (Models)
-    http://glimmer.rstudio.com/winston/illusion/ (Animation)
+more apps here - 
     http://glimmer.rstudio.com/ropensci/rgbif2/ with a real time version at http://glimmer.rstudio.com/ropensci/rgbif/
     Lorentz Equation https://gist.github.com/4619816
     Drinking Games https://gist.github.com/4416252
