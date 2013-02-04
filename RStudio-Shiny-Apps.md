@@ -13,22 +13,17 @@ This page lists Shiny Apps created by RStudio users. The idea for this wiki page
 | [Financial](http://glimmer.rstudio.com/winston/stocks/) | [Source]() |
 | [Models](http://glimmer.rstudio.com/winston/heightweight/) | [Source]() |
 | [Animation](http://glimmer.rstudio.com/winston/illusion/) | [Source]() |
-
-more apps here - 
-    http://glimmer.rstudio.com/ropensci/rgbif2/ with a real time version at http://glimmer.rstudio.com/ropensci/rgbif/
-    Lorentz Equation https://gist.github.com/4619816
-    Drinking Games https://gist.github.com/4416252
-    D3 and Shiny == Super Awesome http://bl.ocks.org/4482115
-    Brushable Scatterplot http://glimmer.rstudio.com/timelyportfolio/shiny-d3-scatterplot/
-    Shiny with Grid SVG http://glimmer.rstudio.com/timelyportfolio/shiny-grid-svg-v2/
-    NHS Site data http://glimmer.rstudio.com/psychemedia/nhssitrep/
-    Shiny + D3+ Calender Heat http://glimmer.rstudio.com/timelyportfolio/shiny-d3-calendar/
-    Rolling Corelations (Financial) http://glimmer.rstudio.com/eran/RollCorr/
-    Portfolio Accordion (Financial) http://glimmer.rstudio.com/timelyportfolio/shiny-d3-accordion-portfolio/
-    R Shiny version of Constraint Relaxation – Prices (Economics?) http://glimmer.rstudio.com/timelyportfolio/d3-shiny-cpi/
-    Reconstruct Gene Networks http://glimmer.rstudio.com/qbrc/grn/
-    Showreel (financial) Wow example of D3 and Shiny http://glimmer.rstudio.com/timelyportfolio/shiny-d3-showreel/
-    http://glimmer.rstudio.com/timelyportfolio/shiny-d3-pdf/ Shiny + D3 + PDF  
-    this one is now working – shiny +rgl – its quite awesome!
-
-http://trestletechnology.net:3838/rgl/
+| [Lorentz Equation](https://gist.github.com/4619816) | [Source]() |
+| [Drinking Games](https://gist.github.com/4416252) | [Source]() |
+| [D3 and Shiny == Super Awesome](http://bl.ocks.org/4482115) | [Source]() |
+| [Brushable Scatterplot](http://glimmer.rstudio.com/timelyportfolio/shiny-d3-scatterplot/) | [Source]() |
+| [Shiny with Grid SVG](http://glimmer.rstudio.com/timelyportfolio/shiny-grid-svg-v2/) | [Source]() |
+| [NHS Site data](http://glimmer.rstudio.com/psychemedia/nhssitrep/) | [Source]() |
+| [Shiny + D3+ Calender Heat](http://glimmer.rstudio.com/timelyportfolio/shiny-d3-calendar/) | [Source]() |
+| [Rolling Corelations (Financial)](http://glimmer.rstudio.com/eran/RollCorr/) | [Source]() |
+| [Portfolio Accordion (Financial)](http://glimmer.rstudio.com/timelyportfolio/shiny-d3-accordion-portfolio/) | [Source]() |
+| [R Shiny version of Constraint Relaxation – Prices (Economics?)]( http://glimmer.rstudio.com/timelyportfolio/d3-shiny-cpi/) | [Source]() |
+| [Reconstruct Gene Networks](http://glimmer.rstudio.com/qbrc/grn/) | [Source]() |
+| [Showreel (financial) Wow example of D3 and Shiny](http://glimmer.rstudio.com/timelyportfolio/shiny-d3-showreel/) | [Source]() |
+| [Shiny + D3 + PDF](http://glimmer.rstudio.com/timelyportfolio/shiny-d3-pdf/) | [Source]() |
+| [shiny +rgl – its quite awesome!](http://trestletechnology.net:3838/rgl/) | [Source]() |
