@@ -12,4 +12,4 @@ New in Shiny 0.1.5: you can combine an `htmlOutput` in ui.R (or `.shiny-html-out
 
 **How can I deploy my Shiny applications on the web, so anyone with a browser can use them?**
 
-We're working on a hosting service and standalone Shiny server, stay tuned.
+See the "Deploying Shiny Apps" section at [http://www.rstudio.com/shiny/](http://www.rstudio.com/shiny/) for details on the current ways to host a Shiny App publicly. In brief, you can either use our subscription based service (currently in beta, registration available at the link above), or you can deploy your own server using our open source [Shiny Server](https://github.com/rstudio/shiny-server) application.
