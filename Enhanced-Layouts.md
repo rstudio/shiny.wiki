@@ -106,7 +106,7 @@ While it's currently possible to leverage all of Bootstrap's layout capabilities
 
 - `fluidPage()` and `fixedPage()` -- Create a Bootstrap page using [fluid layout](http://getbootstrap.com/2.3.2/scaffolding.html#fluidGridSystem) or [fixed layout](http://getbootstrap.com/2.3.2/scaffolding.html#gridSystem)
 
-- `container()`, `row()`, and `column()` -- Create a Bootstrap container, row, or column (typically these would be created using explicit HTML constructs e.g. `div(class="span8")`).
+- `gridContainer()`, `gridRow()`, and `gridColumn()` -- Create a Bootstrap container, row, or column (typically these would be created using explicit HTML constructs e.g. `div(class="span8")`).
 
 Here are a couple examples of the R code that would be used to emulate some of the layout examples in the Bootstrap user-guide:
 
@@ -116,11 +116,11 @@ Here are a couple examples of the R code that would be used to emulate some of t
 
 ```r
 shinyUI(fixedPage(
-  row(
-    column(width = 4,
+  gridRow(
+    gridColumn(width = 4,
       "4"
     ),
-    column(width = 3, offset = 2,
+    gridColumn(width = 3, offset = 2,
       "3 offset 2"
     )
   )
@@ -133,15 +133,15 @@ shinyUI(fixedPage(
 
 ```r
 shinyUI(fixedPage(
-  row(
-    column(width = 9,
+  gridRow(
+    gridColumn(width = 9,
       "Level 1 column"
     ),
-    row(
-      column(width = 6, 
+    gridRow(
+      gridColumn(width = 6, 
        "Level 2"
       ),
-      column(width = 3,
+      gridColumn(width = 3,
        "Level 2"
       )
     )
@@ -155,21 +155,21 @@ shinyUI(fixedPage(
 
 ```r
 shinyUI(fluidPage(
-  column(width = 12,
+  gridColumn(width = 12,
     "Fluid 12",
-    row(
-      column(width = 6,
+    gridRow(
+      gridColumn(width = 6,
         "Fluid 6",
-        row(
-          column(width = 6,
+        gridRow(
+          gridColumn(width = 6,
             "Fluid 6"
           ),
-          column(width = 6,
+          gridColumn(width = 6,
             "Fluid 6"
           )
         )     
       ),
-      column(width = 6,
+      gridColumn(width = 6,
         "Fluid 6"
       )
     )
@@ -177,7 +177,7 @@ shinyUI(fluidPage(
 ))
 ```
 
-The `container()` function is not used above--it would be used to create a new top level Bootstrap container (class "container" or "container-fluid"). The `container()`, `row()`, and `column()` functions would all have have a boolean `fixed` argument that would default to the current type of page being built.
+The `gridContainer()` function is not used above--it would be used to create a new top level Bootstrap container (class "container" or "container-fluid"). The `gridContainer()`, `gridRow()`, and `gridColumn()` functions would all have have a boolean `fixed` argument that would default to the current type of page being built.
 
 We could certainly choose to implement higher-level layout primitives. However, using a somewhat lower level approach has the benefit of mapping directly to the existing wealth of Bootstrap expertise and example code. 
 
