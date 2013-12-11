@@ -1,8 +1,6 @@
 
-```{r options, echo=FALSE}
-library(shiny)
-opts_chunk$set(results = 'hide', tidy = FALSE)
-```
+
+
 
 ### Overview ###
 
@@ -10,9 +8,11 @@ While Shiny's high-level page layout functions address most scenarios, some appl
 
 Note that the functions described in this guide requires a development version of the Shiny package. You can install this version as follows:
 
-```{r, eval=FALSE}
+
+```r
 devtools::install_github("rstudio/shiny", ref = "feature/bootstrap-layout")
 ```
+
 
 #### Fluid vs. Fixed Layout ####
 
@@ -26,11 +26,12 @@ The Bootstrap grid system utilizes 12 columns which can be flexibly subdivided i
 
 For example, consider this high level page layout (the numbers displayed are columns out of a total of 12):
 
-![Fluid Grid](Grid-Layout-Guide-images/fluidGrid.png)
+![Fluid Grid](Shiny-Grid-Layout-Guide-images/fluidGrid.png)
 
 To create this layout in a Shiny application you'd use the following code (note that the column widths within the fluid row add up to 12):
 
-```{r}
+
+```r
 shinyUI(fluidPage(
   fluidRow(
     column(2,
@@ -43,15 +44,17 @@ shinyUI(fluidPage(
 ))
 ```
 
+
 #### Column Offsetting ####
 
 It's also possible to offset the position of columns to achieve more precise control over the location of UI elements. Move columns to the right by adding the `offset` parameter to the `column()` function. Each unit of offset increases the left-margin of a column by a whole column. Consider this layout:
 
-![Fluid Offsetting](Grid-Layout-Guide-images/fluidOffsetting.png)
+![Fluid Offsetting](Shiny-Grid-Layout-Guide-images/fluidOffsetting.png)
 
 To create this layout in a Shiny application you'd using the following code:
 
-```{r}
+
+```r
 shinyUI(fluidPage(
   fluidRow(
     column(4,
@@ -73,15 +76,17 @@ shinyUI(fluidPage(
 ```
 
 
+
 #### Column Nesting ####
 
 When you nest columns within a fluid grid, each nested level of columns should add up to 12 columns. This is because the fluid grid uses percentages, not pixels, for setting widths. Consider this page layout:
 
-![Fluid Nesting](Grid-Layout-Guide-images/fluidNesting.png)
+![Fluid Nesting](Shiny-Grid-Layout-Guide-images/fluidNesting.png)
 
 To create this layout in a Shiny application you'd use the following code:
 
-```{r}
+
+```r
 shinyUI(fluidPage(
   fluidRow(
     column(12,
@@ -104,13 +109,15 @@ shinyUI(fluidPage(
 ))
 ```
 
+
 Note that each time a `fluidRow()` is introduced the columns within the row add up to 12.
 
 #### Using Layout Functions ####
 
 It's possible to combine low-level fluid grid functions with higher-level Shiny layout functions like `sidebarLayout()`. For example, here's a fluid page definition that uses `fluidRow()` to define it's header and `sidebarLayout()` to define it's main UI:
 
-```{r}
+
+```r
 shinyUI(fluidPage(
   
   fluidRow(
@@ -135,6 +142,7 @@ shinyUI(fluidPage(
 ```
 
 
+
 Note that this type of composition is only possible with fluid grids (it won't work correctly with fixed grids).
 
 ### Fixed Grid System ###
@@ -155,7 +163,8 @@ Using fixed grids in Shiny works almost identically to fluid grids. Here are the
 
 Here's the code for a fixed grid version of the simple sidebar layout shown earlier:
 
-```{r}
+
+```r
 shinyUI(fixedPage(
   fixedRow(
     column(2,
@@ -168,15 +177,17 @@ shinyUI(fixedPage(
 ))
 ```
 
+
 #### Column Nesting ####
 
 In fixed grids the width of each nested column must add up to the number of columns in their parent. Here's a `fixedRow()` with a 9-wide column that contains two other columns of width 6 and 3:
 
-![Fixed Nesting](Grid-Layout-Guide-images/fixedNesting.png)
+![Fixed Nesting](Shiny-Grid-Layout-Guide-images/fixedNesting.png)
 
 The create this row within a Shiny application you'd use the following code:
 
-```{r}
+
+```r
 fixedRow(
   column(9,
     "Level 1 column",
@@ -191,6 +202,7 @@ fixedRow(
   )
 )
 ```
+
 
 Note that the total size of the nested columns is 9, the same as their parent column.
 
