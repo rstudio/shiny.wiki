@@ -4,9 +4,15 @@
 
 ### Overview ###
 
-Shiny includes a number of facilities for laying out the components of an application. The default layout is a simple page with a sidebar and main output area and this serves many applications well. However, as applications get larger, more complex, or acquire more customized presentation requirements the simple default layout is too limiting. This guide describes the Shiny features that can be used to create more sophisticated component layouts.
+Shiny includes a number of facilities for laying out the components of an application. The default layout is a simple page with a sidebar and main output area and this serves many applications well. However, as applications get larger, more complex, or acquire more customized presentation requirements the simple default layout is too limiting. This guide describes the Shiny features that can be used to create more sophisticated component layouts, including:
 
-Note that beyond what's covered in this guide there are also a set of lower level layout functions available. These facilites are described in more detail in the [[Shiny Grid Layout Guide]]. 
+1. Creating tabsets with the `tabsetPanel()` function
+
+2. Creating applications with multiple top-level components using the `navbarPage()` function.
+
+3. Creating more customized application layouts using the `columnLayout()`, `verticalLayout()`, and `horizontalLayout()` functions.
+
+Beyond what's covered in this guide there are also a set of lower level layout functions available. These facilites are described in more detail in the [[Shiny Grid Layout Guide]]. 
 
 Note that the functions described here require a development version of the Shiny package. You can install this version as follows:
 
@@ -16,9 +22,9 @@ devtools::install_github("rstudio/shiny", ref = "feature/bootstrap-layout")
 ```
 
 
-### Default Page Layout ###
+### Sidebar Layout ###
 
-The default page layout typically used in Shiny applications is a useful starting point for learning about more complex layouts. Here's the code to create a simple page with sidebar:
+The sidebar layout used in most simple Shiny applications is a useful starting point for considering more complex layouts. Here's the code to create a simple page with sidebar:
 
 
 ```r
@@ -44,9 +50,9 @@ This layout provides a sidebar for inputs and a large main area for output. Note
 
 
 ```r
-sidebarLayout(
+sidebarLayout(position = "right",
   
-  sidebarPanel(position = "right",
+  sidebarPanel(
     numericInput("obs", "Observations:", 10)
   ),
 
@@ -60,7 +66,7 @@ sidebarLayout(
 
 ### Tabsets ###
 
-One common requirement for applications is to show multiple distinct output views (model results, tablular data, various visualizations, etc.). For example:
+One common requirement for applications is to show multiple distinct output views. For example:
 
 ![Tabsets](Shiny-Component-Layout-Guide-images/tabsets.png)
 
@@ -143,7 +149,7 @@ shinyUI(navbarPage("My Application",
 
 #### Additional Options ####
 
-There are several other argumetns to `navbarPage()` that provide additional measures of customization:
+There are several other arguments to `navbarPage()` that provide additional measures of customization:
  
 Argument        | Description
 --------------- | --------------------------------
@@ -153,6 +159,28 @@ footer          |	Tag or list of tags to display as a common footer below all ta
 fluid	          | `TRUE` to use a fluid layout. `FALSE` to use a fixed layout.
 collapsable	    | `TRUE` to automatically collapse the navigation elements into a menu when the width of the browser is less than 940 pixels (useful for viewing on smaller touchscreen device)
 inverse	        | `TRUE` to use a dark background and light text for the navigation bar
+
+
+### Custom Layout Functions ###
+
+#### Column Layout ####
+
+
+#### Vertical Layout ####
+
+
+#### Horizontal Layout ####
+
+#### Grid Layout ####
+
+All of the layout functions described above (including the simple sidebar layout) are built on top of the Bootstrap fluid grid system. If these functions don't do quite what you need it's possible to combine them with lower-level grid layout to achieve exactly the results you intend. The [[Shiny Grid Layout Guide]] has additional details on using the fluid grid system directly.
+
+
+
+
+
+
+
 
 
 
