@@ -39,10 +39,6 @@ shinyUI(fluidPage(
 ))
 ```
 
-```
-## Error: object 'columns' not found
-```
-
 
 This layout provides a sidebar for inputs and a large main area for output. Note that the sidebar can be positioned to the left (the default) or right of the main area. For example, to position the sidebar to the right you would use this code:
 
@@ -58,10 +54,6 @@ sidebarLayout(
     plotOutput("distPlot")
   )
 )
-```
-
-```
-## Error: object 'columns' not found
 ```
 
 
@@ -95,10 +87,6 @@ shinyUI(fluidPage(
     )
   )
 ))
-```
-
-```
-## Error: object 'columns' not found
 ```
 
 
@@ -162,9 +150,9 @@ Argument        | Description
 head            | Tag or list of tags to be inserted into the head of the document (for example, addition of required Javascript or CSS resources via tags$script or tags$style)
 header          | Tag of list of tags to display as a common header above all tabPanels.
 footer          |	Tag or list of tags to display as a common footer below all tabPanels
-fluid	          | TRUE to use a fluid layout. FALSE to use a fixed layout.
-collapsable	    | TRUE to automatically collapse the navigation elements into a menu when the width of the browser is less than 940 pixels (useful for viewing on smaller touchscreen device)
-inverse	        | TRUE to use a dark background and light text for the navigation bar
+fluid	          | `TRUE` to use a fluid layout. `FALSE` to use a fixed layout.
+collapsable	    | `TRUE` to automatically collapse the navigation elements into a menu when the width of the browser is less than 940 pixels (useful for viewing on smaller touchscreen device)
+inverse	        | `TRUE` to use a dark background and light text for the navigation bar
 
 
 
