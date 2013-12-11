@@ -1,11 +1,10 @@
-# Shiny Grid Layout Guide #
 
 ```{r options, echo=FALSE}
 library(shiny)
 opts_chunk$set(results = 'hide', tidy = FALSE)
 ```
 
-## Overview ##
+### Overview ###
 
 While Shiny's high-level page layout functions address most scenarios, some applications will have more advanced layout requirements. Page layout in Shiny is built on top of the Bootstrap web framework. This guide is a translation of the official [Bootstrap 2 grid system](http://getbootstrap.com/2.3.2/scaffolding.html) documentation (with HTML code replaced by R code).
 
@@ -15,13 +14,13 @@ Note that the functions described in this guide requires a development version o
 devtools::install_github("rstudio/shiny", ref = "feature/bootstrap-layout")
 ```
 
-### Fluid vs. Fixed Layout ###
+#### Fluid vs. Fixed Layout ####
 
 One important first consideration is whether to use fluid or fixed layout. Both use a flexibly sub-dividable 12-column grid for layout. The fluid system always occupies the full width of the web page and re-sizes it's components dynamically as the size of the page changes. The fixed system occupies a fixed width of 940 pixels by default and may assume other widths when bootstrap responsive layout kicks in (e.g. when on a tablet).
 
 One important reason to prefer the fluid system for Shiny applications is that the Shiny high level layout functions (e.g. `sidebarLayout()`, `columnLayout()`, etc.) can be freely mixed into fluid layouts, enabling you to have the best of both worlds: high-level layout functions combined with low-level access to the Bootstrap grid when you need it. In contrast, when using fixed layout you need to use rows and columns explicitly for all layout.
 
-## Fluid Grid System ##
+### Fluid Grid System ###
 
 The Bootstrap grid system utilizes 12 columns which can be flexibly subdivided into rows and columns. To create a layout based on the fluid system you use the `fluidPage()` function. To create rows within the grid you use the `fluidRow()` function; to create columns within rows you use the `column()` function.
 
@@ -44,7 +43,7 @@ shinyUI(fluidPage(
 ))
 ```
 
-### Column Offsetting ###
+#### Column Offsetting ####
 
 It's also possible to offset the position of columns to achieve more precise control over the location of UI elements. Move columns to the right by adding the `offset` parameter to the `column()` function. Each unit of offset increases the left-margin of a column by a whole column. Consider this layout:
 
@@ -74,7 +73,7 @@ shinyUI(fluidPage(
 ```
 
 
-### Column Nesting ###
+#### Column Nesting ####
 
 When you nest columns within a fluid grid, each nested level of columns should add up to 12 columns. This is because the fluid grid uses percentages, not pixels, for setting widths. Consider this page layout:
 
@@ -107,7 +106,7 @@ shinyUI(fluidPage(
 
 Note that each time a `fluidRow()` is introduced the columns within the row add up to 12.
 
-### Using Layout Functions ###
+#### Using Layout Functions ####
 
 It's possible to combine low-level fluid grid functions with higher-level Shiny layout functions like `sidebarLayout()`. For example, here's a fluid page definition that uses `fluidRow()` to define it's header and `sidebarLayout()` to define it's main UI:
 
@@ -138,13 +137,13 @@ shinyUI(fluidPage(
 
 Note that this type of composition is only possible with fluid grids (it won't work correctly with fixed grids).
 
-## Fixed Grid System ##
+### Fixed Grid System ###
 
 The fixed grid system also utilizes 12 columns, and maintains a fixed width of 940 pixels by default. If bootstrap responsive features are enabled (they are by default in Shiny) then the grid will also adapt to be 724px or 1170px wide depending on your view port (e.g. when on a tablet).
 
 The main benefit of a fixed grid is that it provides stronger guarantees about how users will see the various elements of your UI laid out (this is because it's not being dynamically laid out according to the width of the browser). The main drawback is that it's a bit more complex to work with. In general we recommend using fluid grids unless you absolutely require the lower level layout control afforded by a fixed grid.
 
-### Using Fixed Grids ###
+#### Using Fixed Grids ####
 
 Using fixed grids in Shiny works almost identically to fluid grids. Here are the differences to keep in mind:
 
@@ -169,7 +168,7 @@ shinyUI(fixedPage(
 ))
 ```
 
-### Column Nesting ###
+#### Column Nesting ####
 
 In fixed grids the width of each nested column must add up to the number of columns in their parent. Here's a `fixedRow()` with a 9-wide column that contains two other columns of width 6 and 3:
 
