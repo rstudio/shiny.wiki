@@ -169,15 +169,102 @@ inverse	        | `TRUE` to use a dark background and light text for the navigat
 
 #### Column Layout ####
 
+The familiar `sidebarLayout()` described above is actually a specialization of the more general `columnLayout()` function. A column layout includes columns of varying widths created by the `column()` function. Column widths are based on the Bootstrap 12-wide grid system, so typically add up to 12 within a `columnLayout()` container. 
 
-#### Vertical Layout ####
+To illustrate, here's the standard sidebar layout implemented using the `columnLayout()`, `column()` and `wellPanel()` functions:
 
 
-#### Horizontal Layout ####
+```r
+shinyUI(fluidPage(
+
+  titlePanel("Hello Shiny!"),
+
+  columnLayout(
+  
+    column(4,
+      wellPanel(
+        sliderInput("obs", "Number of observations:",  
+                    min = 1, max = 1000, value = 500)
+      )       
+    ),
+
+    column(8,
+      plotOutput("distPlot")
+    )
+  )
+))
+```
+
+
+The first parmaeter to the `column()` function is it's width (out of a total of 12 columns). It's also possible to offset the position of columns to achieve more precise control over the location of UI elements. Move columns to the right by adding the `offset` parameter to the `column()` function. Each unit of offset increases the left-margin of a column by a whole column.
+
+Here's an example of a UI that includes a `plotOutput()` at the top and a `columnLayout()` at the bottom with the inputs that drive the plot:
+
+![Column Layout](Shiny-Component-Layout-Guide-images/columnLayout.png)
+
+The code required to implement this UI is as follows:
+
+
+```r
+library(shiny)
+library(ggplot2)
+
+dataset <- diamonds
+
+shinyUI(fluidPage(
+
+  plotOutput('plot'),
+  
+  hr(),
+  
+  columnLayout(
+    column(3,
+      h4("Diamonds Explorer"),
+      sliderInput('sampleSize', 'Sample Size', 
+                  min=1, max=nrow(dataset), value=min(1000, nrow(dataset)), 
+                  step=500, round=0),
+      br(),
+      checkboxInput('jitter', 'Jitter'),
+      checkboxInput('smooth', 'Smooth')
+    ),
+    column(4, offset = 1,
+      selectInput('x', 'X', names(dataset)),
+      selectInput('y', 'Y', names(dataset), names(dataset)[[2]]),
+      selectInput('color', 'Color', c('None', names(dataset)))
+    ),
+    column(4,
+      selectInput('facet_row', 'Facet Row', c(None='.', names(dataset))),
+      selectInput('facet_col', 'Facet Column', c(None='.', names(dataset)))
+    )
+  )
+))
+```
+
+
+Note the use of the `offset` parameter on the second column to provide custom spacing between the first and second columns.
+
+Column layouts can be used anywhere within a `fluidPage()` and can even be nested within each other. 
+
+#### Horizontal and Vertical Layout ####
+
+The `horizontalLayout()` function can be used to ensure that the elements passed to it are lined up side-by-side (even if the standard page flow would line them top-to-bottom). You can further use the `pullLeft()` and `pullRight()` functions to request that elements be aligned to the left or right. For example, the following code implements a header with a logo on the right side:
+
+
+```r
+shinyUI(fluidPage(
+  
+  horizontalLayout(
+    h3("Application Title"), pullRight(img(src="images/logo.png"))  
+  )  
+))
+```
+
+
+The `verticalLayout()` function can be used to ensure that the elements passed to it are stacked up vertically (even if standard page flow would line them up side-by-side). 
 
 #### Grid Layout ####
 
-All of the layout functions described above (including the simple sidebar layout) are built on top of the Bootstrap fluid grid system. If these functions don't do quite what you need it's possible to combine them with lower-level grid layout to achieve exactly the results you intend. The [[Shiny Grid Layout Guide]] has additional details on using the fluid grid system directly.
+All of the layout functions described above (including the simple sidebar layout) are built on top of the Bootstrap fluid grid system. If these functions don't do quite what you need it's possible to combine them with lower-level grid layout functions for more precise layout control. The [[Shiny Grid Layout Guide]] has additional details on using the fluid grid system directly.
 
 
 
