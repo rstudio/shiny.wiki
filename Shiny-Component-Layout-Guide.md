@@ -24,7 +24,11 @@ devtools::install_github("rstudio/shiny", ref = "feature/bootstrap-layout")
 
 ### Sidebar Layout ###
 
-The sidebar layout used in most simple Shiny applications is a useful starting point for considering more complex layouts. Here's the code to create a simple page with sidebar:
+The sidebar layout is a useful starting point for considering more complex layouts. This layout provides a sidebar for inputs and a large main area for output:
+
+![Sidebar Layout](Shiny-Component-Layout-Guide-images/sidebarLayout.png)
+
+Here's the code used to create this layout:
 
 
 ```r
@@ -35,7 +39,8 @@ shinyUI(fluidPage(
   sidebarLayout(
 
     sidebarPanel(
-      numericInput("obs", "Observations:", 10)
+      sliderInput("obs", "Number of observations:",  
+                  min = 1, max = 1000, value = 500)
     ),
 
     mainPanel(
@@ -46,18 +51,17 @@ shinyUI(fluidPage(
 ```
 
 
-This layout provides a sidebar for inputs and a large main area for output. Note that the sidebar can be positioned to the left (the default) or right of the main area. For example, to position the sidebar to the right you would use this code:
+Note that the sidebar can be positioned to the left (the default) or right of the main area. For example, to position the sidebar to the right you would use this code:
 
 
 ```r
 sidebarLayout(position = "right",
-  
+              
   sidebarPanel(
-    numericInput("obs", "Observations:", 10)
+    # Inputs excluded for brevity
   ),
-
   mainPanel(
-    plotOutput("distPlot")
+    # Outputs excluded for brevity 
   )
 )
 ```
@@ -66,11 +70,11 @@ sidebarLayout(position = "right",
 
 ### Tabsets ###
 
-One common requirement for applications is to show multiple distinct output views. For example:
+Often applications need to subdivide their user-interface into discrete sections. This can be accomplished using the `tabsetPanel()` function. For example:
 
 ![Tabsets](Shiny-Component-Layout-Guide-images/tabsets.png)
 
-The code required to create this UI is as follows:
+The code required to create this UI is:
 
 
 ```r
@@ -81,7 +85,7 @@ shinyUI(fluidPage(
   sidebarLayout(
     
     sidebarPanel(
-      # Input UI definition excluded for brevity
+      # Inputs excluded for brevity
     ),
   
     mainPanel(
