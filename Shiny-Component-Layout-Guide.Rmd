@@ -122,20 +122,17 @@ Note that the Shiny `tabPanel()` is used to specify the navigable components.
 
 #### Secondary Navigation ###
 
-You can add a second level of navigation to the page by using an embedded `tabsetPanel()`, for example:
+You can add a second level of navigation to the page by using the `navbarMenu()` function. This adds a menu to the top level navbar which can in turn refer to additional tabPanels.
 
-![Navbar with Tabset](Shiny-Component-Layout-Guide-images/navbarWithTabset.png)
+![Navbar Menu](Shiny-Component-Layout-Guide-images/navbarMenu.png)
 
 ```{r}
 shinyUI(navbarPage("My Application",
-  tabPanel("Component 1",
-    tabsetPanel(position="left",
-      tabPanel("Sub-Component A"),
-      tabPanel("Sub-Component B")
-    )
-  ),
+  tabPanel("Component 1"),
   tabPanel("Component 2"),
-  tabPanel("Component 3")
+  navbarMenu("More",
+    tabPanel("Sub-Component A"),
+    tabPanel("Sub-Component B"))
 ))
 ```
 

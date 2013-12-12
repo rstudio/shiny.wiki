@@ -12,7 +12,7 @@ Shiny includes a number of facilities for laying out the components of an applic
 
 3. Creating more customized application layouts using the `columnLayout()`, `verticalLayout()`, and `horizontalLayout()` functions.
 
-Beyond what's covered in this guide there are also a set of lower level layout functions available. These facilites are described in more detail in the [[Shiny Grid Layout Guide]]. 
+Beyond what's covered in this guide there are also a set of lower level layout functions available. These facilities are described in more detail in the [[Shiny Grid Layout Guide]]. 
 
 Note that the functions described here require a development version of the Shiny package. You can install this version as follows:
 
@@ -132,21 +132,18 @@ Note that the Shiny `tabPanel()` is used to specify the navigable components.
 
 #### Secondary Navigation ###
 
-You can add a second level of navigation to the page by using an embedded `tabsetPanel()`, for example:
+You can add a second level of navigation to the page by using the `navbarMenu()` function. This adds a menu to the top level navbar which can in turn refer to additional tabPanels.
 
-![Navbar with Tabset](Shiny-Component-Layout-Guide-images/navbarWithTabset.png)
+![Navbar Menu](Shiny-Component-Layout-Guide-images/navbarMenu.png)
 
 
 ```r
 shinyUI(navbarPage("My Application",
-  tabPanel("Component 1",
-    tabsetPanel(position="left",
-      tabPanel("Sub-Component A"),
-      tabPanel("Sub-Component B")
-    )
-  ),
+  tabPanel("Component 1"),
   tabPanel("Component 2"),
-  tabPanel("Component 3")
+  navbarMenu("More",
+    tabPanel("Sub-Component A"),
+    tabPanel("Sub-Component B"))
 ))
 ```
 
@@ -157,7 +154,7 @@ There are several other arguments to `navbarPage()` that provide additional meas
  
 Argument        | Description
 --------------- | --------------------------------
-head            | Tag or list of tags to be inserted into the head of the document (for example, addition of required Javascript or CSS resources via tags$script or tags$style)
+head            | Tag or list of tags to be inserted into the head of the document (for example, addition of required JavaScript or CSS resources via tags$script or tags$style)
 header          | Tag of list of tags to display as a common header above all tabPanels.
 footer          |	Tag or list of tags to display as a common footer below all tabPanels
 fluid	          | `TRUE` to use a fluid layout. `FALSE` to use a fixed layout.
@@ -169,7 +166,7 @@ inverse	        | `TRUE` to use a dark background and light text for the navigat
 
 #### Column Layout ####
 
-The familiar `sidebarLayout()` described above is actually a specialization of the more general `columnLayout()` function. A column layout includes columns of varying widths created by the `column()` function. Column widths are based on the Bootstrap 12-wide grid system, so typically add up to 12 within a `columnLayout()` container. 
+The familiar `sidebarLayout()` described above is actually a specialization of the more general `columnLayout()` function. A column layout includes columns of varying widths created by the `column()` function. Column widths are based on the Bootstrap 12-wide grid system, so should add up to 12 within a `columnLayout()` container. 
 
 To illustrate, here's the standard sidebar layout implemented using the `columnLayout()`, `column()` and `wellPanel()` functions:
 
@@ -196,7 +193,7 @@ shinyUI(fluidPage(
 ```
 
 
-The first parmaeter to the `column()` function is it's width (out of a total of 12 columns). It's also possible to offset the position of columns to achieve more precise control over the location of UI elements. Move columns to the right by adding the `offset` parameter to the `column()` function. Each unit of offset increases the left-margin of a column by a whole column.
+The first parameter to the `column()` function is it's width (out of a total of 12 columns). It's also possible to offset the position of columns to achieve more precise control over the location of UI elements. Move columns to the right by adding the `offset` parameter to the `column()` function. Each unit of offset increases the left-margin of a column by a whole column.
 
 Here's an example of a UI that includes a `plotOutput()` at the top and a `columnLayout()` at the bottom with the inputs that drive the plot:
 
@@ -252,7 +249,6 @@ The `horizontalLayout()` function can be used to ensure that the elements passed
 
 ```r
 shinyUI(fluidPage(
-  
   horizontalLayout(
     h3("Application Title"), pullRight(img(src="images/logo.png"))  
   )  
