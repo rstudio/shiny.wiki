@@ -148,6 +148,7 @@ inverse          | `TRUE` to use a dark background and light text for the naviga
 collapsable      | `TRUE` to automatically collapse the navigation elements into a menu when the width of the browser is less than 940 pixels (useful for viewing on smaller touchscreen device)
 fluid	          | `TRUE` to use a fluid layout. `FALSE` to use a fixed layout.
 responsive      | `TRUE` to use responsive layout (automatically adapt and resize page elements based on the size of the viewing device)
+theme           | href to alternative bootstrap css stylesheet
 
 ### Custom Layout Functions ###
 
