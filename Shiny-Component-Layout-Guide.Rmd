@@ -238,7 +238,17 @@ shinyUI(fluidPage(
 ))
 ```
 
-The `verticalLayout()` function can be used to ensure that the elements passed to it are stacked up vertically (even if standard page flow would line them up side-by-side). 
+The `verticalLayout()` function can be used to ensure that the elements passed to it are stacked up vertically (even if standard page flow would line them up side-by-side):
+
+```{r}
+shinyUI(fluidPage(
+  verticalLayout(
+    a(href="http://example.com/link1", "Link One"),
+    a(href="http://example.com/link2", "Link Two"),
+    a(href="http://example.com/link3", "Link Three")
+  )
+))
+```
 
 #### Grid Layout ####
 
