@@ -225,12 +225,12 @@ Responsive layout is enabled by default for all Shiny page types. To disable res
 When responsive layout is enabled here is how the Bootstrap grid system adapts to various devices:
 
 &nbsp;  | Layout width  | Column width  | Gutter width
-------- | ------------- | ------------- | ---------------
+------- | ------------- | :-------------: | :---------------:
 Large display | 1200px and up	| 70px |	30px
 Default |	980px and up | 60px |	20px
 Portrait tablets | 768px and above | 42px | 20px
-Phones to tablets |	767px and below |	Fluid columns, no fixed widths
-Phones	| 480px and below	| Fluid columns, no fixed widths
+Phones to tablets |	767px and below |	Fluid (no fixed widths) | Fluid (no fixed widths)
+Phones	| 480px and below	| Fluid (no fixed widths) | Fluid (no fixed widths)
 
 Note that on smaller screen sizes fluid grid layout is automatically used even if the page uses fixed grid layout on larger screens.
 
