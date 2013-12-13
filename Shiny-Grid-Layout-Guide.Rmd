@@ -220,5 +220,5 @@ Portrait tablets | 768px and above | 42px | 20px
 Phones to tablets |	767px and below |	Fluid (no fixed widths) | Fluid (no fixed widths)
 Phones	| 480px and below	| Fluid (no fixed widths) | Fluid (no fixed widths)
 
-Note that on smaller screen sizes fluid grid layout is automatically used even if the page uses fixed grid layout on larger screens.
+Note that on smaller screen sizes fluid columns widths are used automatically even if the page uses fixed grid layout.
 
