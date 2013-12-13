@@ -10,9 +10,7 @@ Shiny includes a number of facilities for laying out the components of an applic
 
 2. Creating applications with multiple top-level components using the `navbarPage()` function.
 
-3. Creating more customized application layouts using the `columnLayout()`, `verticalLayout()`, and `horizontalLayout()` functions.
-
-Beyond what's covered in this guide there are also a set of lower level layout functions available. These facilities are described in more detail in the [[Shiny Grid Layout Guide]]. 
+3. Custom layout of user interface elements using rows and columns.
 
 Note that the functions described here require a development version of the Shiny package. You can install this version as follows:
 
@@ -159,13 +157,11 @@ footer           | Tag or list of tags to display as a common footer below all t
 inverse          | `TRUE` to use a dark background and light text for the navigation bar
 collapsable      | `TRUE` to automatically collapse the navigation elements into a menu when the width of the browser is less than 940 pixels (useful for viewing on smaller touchscreen device)
 
-### Custom Layout Functions ###
+### Grid Layouts ###
 
-#### Column Layout ####
+The familiar `sidebarLayout()` described above makes use of Shiny's lower-level grid layout functions. Grid rows are created by the `fluidRow()` function and include columns defined by the `column()` function. Column widths are based on the Bootstrap 12-wide grid system, so should add up to 12 within a `fluidRow()` container. 
 
-The familiar `sidebarLayout()` described above is actually a specialization of the more general `columnLayout()` function. A column layout includes columns of varying widths created by the `column()` function. Column widths are based on the Bootstrap 12-wide grid system, so should add up to 12 within a `columnLayout()` container. 
-
-To illustrate, here's the standard sidebar layout implemented using the `columnLayout()`, `column()` and `wellPanel()` functions:
+To illustrate, here's the standard sidebar layout implemented using the `fluidRow()`, `column()` and `wellPanel()` functions:
 
 
 ```r
@@ -173,7 +169,7 @@ shinyUI(fluidPage(
 
   titlePanel("Hello Shiny!"),
 
-  columnLayout(
+  fluidRow(
   
     column(4,
       wellPanel(
@@ -209,16 +205,11 @@ shinyUI(fluidPage(
 
   title = "Diamonds Explorer",
   
-  # main plot output
-  columnLayout(
-    column(12,
-      plotOutput('plot'),
-      hr()
-    )
-  ),
+  plotOutput('plot'),
   
-  # input controls
-  columnLayout(
+  hr(),
+
+  fluidRow(
     column(3,
       h4("Diamonds Explorer"),
       sliderInput('sampleSize', 'Sample Size', 
@@ -244,50 +235,198 @@ shinyUI(fluidPage(
 
 There are a few important things to note here:
 
-1. The plot output is contained within a 12-wide column, which means it 
-will occupy the entire width of the page.
+1. The inputs are at the bottom and broken into three columns of varying widths.
 
-2. The inputs are at the bottom and broken into three columns of varying widths.
-
-3. The `offset` parameter is used on the center input column to provide custom 
+2. The `offset` parameter is used on the center input column to provide custom 
 spacing between the first and second columns.
 
-4. The page doesn't include a `titlePanel()` so the title is specified as an 
+3. The page doesn't include a `titlePanel()` so the title is specified as an 
 explicit argument to `fluidPage()`.
 
-Column layouts can be used anywhere within a `fluidPage()` and can even be nested within each other. 
+Grid layouts can be used anywhere within a `fluidPage()` and can even be nested within each other. 
 
-#### Horizontal and Vertical Layout ####
+#### Fluid vs. Fixed Layout ####
 
-The `horizontalLayout()` function can be used to ensure that the elements passed to it are lined up side-by-side (even if the standard page flow would line them top-to-bottom). You can further use the `pullLeft()` and `pullRight()` functions to request that elements be aligned to the left or right. For example, the following code implements a header with a logo on the right side:
+There are two types of Bootstrap grids, fluid and fixed. The examples so far have used the fluid grid system exclusively and that's the system that's recommended for most applications (and the default for Shiny functions like `navbarPage()` and `sidebarLayout()`).
+
+Both grid systems use a flexibly sub-dividable 12-column grid for layout. The fluid system always occupies the full width of the web page and re-sizes it's components dynamically as the size of the page changes. The fixed system occupies a fixed width of 940 pixels by default and may assume other widths when Bootstrap responsive layout kicks in (e.g. when on a tablet).
+
+The following sections are a translation of the official [Bootstrap 2 grid system](http://getbootstrap.com/2.3.2/scaffolding.html) documentation, with HTML code replaced by R code. 
+
+### Fluid Grid System ###
+
+The Bootstrap grid system utilizes 12 columns which can be flexibly subdivided into rows and columns. To create a layout based on the fluid system you use the `fluidPage()` function. To create rows within the grid you use the `fluidRow()` function; to create columns within rows you use the `column()` function.
+
+For example, consider this high level page layout (the numbers displayed are columns out of a total of 12):
+
+![Fluid Grid](Shiny-Component-Layout-Guide-images/fluidGrid.png)
+
+To create this layout in a Shiny application you'd use the following code (note that the column widths within the fluid row add up to 12):
 
 
 ```r
 shinyUI(fluidPage(
-  horizontalLayout(
-    h3("Application Title"), pullRight(img(src="images/logo.png"))  
-  )  
-))
-```
-
-
-The `verticalLayout()` function can be used to ensure that the elements passed to it are stacked up vertically (even if standard page flow would line them up side-by-side):
-
-
-```r
-shinyUI(fluidPage(
-  verticalLayout(
-    a(href="http://example.com/link1", "Link One"),
-    a(href="http://example.com/link2", "Link Two"),
-    a(href="http://example.com/link3", "Link Three")
+  fluidRow(
+    column(2,
+      "sidebar"
+    ),
+    column(10,
+      "main"
+    )
   )
 ))
 ```
 
 
-#### Grid Layout ####
+#### Column Offsetting ####
 
-All of the layout functions described above (including the simple sidebar layout) are built on top of the Bootstrap fluid grid system. If these functions don't do quite what you need it's possible to combine them with lower-level grid layout functions for more precise layout control. The [[Shiny Grid Layout Guide]] has additional details on using the fluid grid system directly.
+It's also possible to offset the position of columns to achieve more precise control over the location of UI elements. Move columns to the right by adding the `offset` parameter to the `column()` function. Each unit of offset increases the left-margin of a column by a whole column. Consider this layout:
+
+![Fluid Offsetting](Shiny-Component-Layout-Guide-images/fluidOffsetting.png)
+
+To create this layout in a Shiny application you'd using the following code:
+
+
+```r
+shinyUI(fluidPage(
+  fluidRow(
+    column(4,
+      "4"
+    ),
+    column(4, offset = 4,
+      "4 offset 4"
+    )      
+  ),
+  fluidRow(
+    column(3, offset = 3,
+      "3 offset 3"
+    ),
+    column(3, offset = 3,
+      "3 offset 3"
+    )  
+  )
+))
+```
+
+
+
+#### Column Nesting ####
+
+When you nest columns within a fluid grid, each nested level of columns should add up to 12 columns. This is because the fluid grid uses percentages, not pixels, for setting widths. Consider this page layout:
+
+![Fluid Nesting](Shiny-Component-Layout-Guide-images/fluidNesting.png)
+
+To create this layout in a Shiny application you'd use the following code:
+
+
+```r
+shinyUI(fluidPage(
+  fluidRow(
+    column(12,
+      "Fluid 12",
+      fluidRow(
+        column(6,
+          "Fluid 6",
+          fluidRow(
+            column(6, 
+              "Fluid 6"),
+            column(6,
+              "Fluid 6")
+          )
+        ),
+        column(width = 6,
+          "Fluid 6")
+      )
+    )
+  )
+))
+```
+
+
+Note that each time a `fluidRow()` is introduced the columns within the row add up to 12.
+
+### Fixed Grid System ###
+
+The fixed grid system also utilizes 12 columns, and maintains a fixed width of 940 pixels by default. If Bootstrap responsive features are enabled (they are by default in Shiny) then the grid will also adapt to be 724px or 1170px wide depending on your viewport (e.g. when on a tablet).
+
+The main benefit of a fixed grid is that it provides stronger guarantees about how users will see the various elements of your UI laid out (this is because it's not being dynamically laid out according to the width of the browser). The main drawback is that it's a bit more complex to work with. In general we recommend using fluid grids unless you absolutely require the lower level layout control afforded by a fixed grid.
+
+#### Using Fixed Grids ####
+
+Using fixed grids in Shiny works almost identically to fluid grids. Here are the differences to keep in mind:
+
+1. You use the `fixedPage()` and `fixedRow()` functions to build the grid.
+
+2. Rows can nest, but should always include a set of columns that add up to the number of columns of their parent (rather than resetting to 12 at each nesting level as they do in fluid grids).
+
+Here's the code for a fixed grid version of the simple sidebar layout shown earlier:
+
+
+```r
+shinyUI(fixedPage(
+  fixedRow(
+    column(2,
+      "sidebar"
+    ),
+    column(10,
+      "main"
+    )
+  )
+))
+```
+
+
+#### Column Nesting ####
+
+In fixed grids the width of each nested column must add up to the number of columns in their parent. Here's a `fixedRow()` with a 9-wide column that contains two other columns of width 6 and 3:
+
+![Fixed Nesting](Shiny-Component-Layout-Guide-images/fixedNesting.png)
+
+The create this row within a Shiny application you'd use the following code:
+
+
+```r
+fixedRow(
+  column(9,
+    "Level 1 column",
+    fixedRow(
+      column(6,
+        "Level 2"
+      ),
+      column(3,
+        "Level 2"
+      )
+    )
+  )
+)
+```
+
+
+Note that the total size of the nested columns is 9, the same as their parent column.
+
+### Responsive Design ###
+
+The Bootstrap grid system supports responsive css, which enables your application to automatically adapt it's layout for viewing on different sized devices. Responsive layout includes the following:
+
+1. Modifying the width of columns in the grid
+2. Stack elements instead of float wherever necessary
+3. Resize headings and text to be more appropriate for devices
+
+Responsive layout is enabled by default for all Shiny page types. To disable responsive layout you should pass `responsive = FALSE` to the `fluidPage()` or `fixedPage()` function.
+
+#### Supported Devices ####
+
+When responsive layout is enabled here is how the Bootstrap grid system adapts to various devices:
+
+&nbsp;  | Layout width  | Column width  | Gutter width
+------- | ------------- | :-------------: | :---------------:
+Large display | 1200px and up  | 70px |	30px
+Default |	980px and up | 60px |	20px
+Portrait tablets | 768px and above | 42px | 20px
+Phones to tablets |	767px and below |	Fluid (no fixed widths) | Fluid (no fixed widths)
+Phones	| 480px and below	| Fluid (no fixed widths) | Fluid (no fixed widths)
+
+Note that on smaller screen sizes fluid columns widths are used automatically even if the page uses fixed grid layout.
 
 
 
