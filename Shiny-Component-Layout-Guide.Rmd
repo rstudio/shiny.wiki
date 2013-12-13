@@ -140,10 +140,10 @@ shinyUI(navbarPage("My Application",
 
 There are several other arguments to `navbarPage()` that provide additional measures of customization:
  
-Argument        | Description
---------------- | --------------------------------
-header          | Tag of list of tags to display as a common header above all tabPanels.
-footer          |	Tag or list of tags to display as a common footer below all tabPanels
+Argument         | Description
+---------------- | --------------------------------
+header           | Tag of list of tags to display as a common header above all tabPanels.
+footer           | Tag or list of tags to display as a common footer below all tabPanels
 inverse          | `TRUE` to use a dark background and light text for the navigation bar
 collapsable      | `TRUE` to automatically collapse the navigation elements into a menu when the width of the browser is less than 940 pixels (useful for viewing on smaller touchscreen device)
 
@@ -176,9 +176,9 @@ shinyUI(fluidPage(
 ))
 ```
 
-The first parameter to the `column()` function is it's width (out of a total of 12 columns). It's also possible to offset the position of columns to achieve more precise control over the location of UI elements. Move columns to the right by adding the `offset` parameter to the `column()` function. Each unit of offset increases the left-margin of a column by a whole column.
+The first parameter to the `column()` function is it's width (out of a total of 12 columns). It's also possible to offset the position of columns to achieve more precise control over the location of UI elements. You can move columns to the right by adding the `offset` parameter to the `column()` function. Each unit of offset increases the left-margin of a column by a whole column.
 
-Here's an example of a UI that includes a `plotOutput()` at the top and a `columnLayout()` at the bottom with the inputs that drive the plot:
+Here's an example of a UI with a plot at the top and three columns at the bottom that contain the inputs that drive the plot:
 
 ![Column Layout](Shiny-Component-Layout-Guide-images/columnLayout.png)
 
@@ -192,10 +192,17 @@ dataset <- diamonds
 
 shinyUI(fluidPage(
 
-  plotOutput('plot'),
+  title = "Diamonds Explorer",
   
-  hr(),
+  # main plot output
+  columnLayout(
+    column(12,
+      plotOutput('plot'),
+      hr()
+    )
+  ),
   
+  # input controls
   columnLayout(
     column(3,
       h4("Diamonds Explorer"),
@@ -219,7 +226,18 @@ shinyUI(fluidPage(
 ))
 ```
 
-Note the use of the `offset` parameter on the second column to provide custom spacing between the first and second columns.
+There are a few important things to note here:
+
+1. The plot output is contained within a 12-wide column, which means it 
+will occupy the entire width of the page.
+
+2. The inputs are at the bottom and broken into three columns of varying widths.
+
+3. The `offset` parameter is used on the center input column to provide custom 
+spacing between the first and second columns.
+
+4. The page doesn't include a `titlePanel()` so the title is specified as an 
+explicit argument to `fluidPage()`.
 
 Column layouts can be used anywhere within a `fluidPage()` and can even be nested within each other. 
 

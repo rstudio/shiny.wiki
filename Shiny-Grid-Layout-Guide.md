@@ -18,7 +18,7 @@ devtools::install_github("rstudio/shiny", ref = "feature/bootstrap-layout")
 
 #### Fluid vs. Fixed Layout ####
 
-One important first consideration is whether to use fluid or fixed layout. Both use a flexibly sub-dividable 12-column grid for layout. The fluid system always occupies the full width of the web page and re-sizes it's components dynamically as the size of the page changes. The fixed system occupies a fixed width of 940 pixels by default and may assume other widths when bootstrap responsive layout kicks in (e.g. when on a tablet).
+One important first consideration is whether to use fluid or fixed layout. Both use a flexibly sub-dividable 12-column grid for layout. The fluid system always occupies the full width of the web page and re-sizes it's components dynamically as the size of the page changes. The fixed system occupies a fixed width of 940 pixels by default and may assume other widths when Bootstrap responsive layout kicks in (e.g. when on a tablet).
 
 One important reason to prefer the fluid system for Shiny applications is that the Shiny high level layout functions (e.g. `sidebarLayout()`, `columnLayout()`, etc.) can be freely mixed into fluid layouts, enabling you to have the best of both worlds: high-level layout functions combined with low-level access to the Bootstrap grid when you need it. In contrast, when using fixed layout you need to use rows and columns explicitly for all layout.
 
@@ -122,6 +122,8 @@ It's possible to combine low-level fluid grid functions with higher-level Shiny 
 ```r
 shinyUI(fluidPage(
   
+  title = "Application Title",
+  
   fluidRow(
     column(8,
       h2("Application Title")
@@ -145,11 +147,11 @@ shinyUI(fluidPage(
 
 
 
-Note that this type of composition is only possible with fluid grids (it won't work correctly with fixed grids).
+Note that this type of composition is only possible with fluid grids (it won't work correctly with fixed grids). Also note that because we didn't use the `titlePanel()` function within the UI definition we explicitly pass the page title as an argument to `fluidPage()`.
 
 ### Fixed Grid System ###
 
-The fixed grid system also utilizes 12 columns, and maintains a fixed width of 940 pixels by default. If bootstrap responsive features are enabled (they are by default in Shiny) then the grid will also adapt to be 724px or 1170px wide depending on your view port (e.g. when on a tablet).
+The fixed grid system also utilizes 12 columns, and maintains a fixed width of 940 pixels by default. If Bootstrap responsive features are enabled (they are by default in Shiny) then the grid will also adapt to be 724px or 1170px wide depending on your viewport (e.g. when on a tablet).
 
 The main benefit of a fixed grid is that it provides stronger guarantees about how users will see the various elements of your UI laid out (this is because it's not being dynamically laid out according to the width of the browser). The main drawback is that it's a bit more complex to work with. In general we recommend using fluid grids unless you absolutely require the lower level layout control afforded by a fixed grid.
 
@@ -208,12 +210,27 @@ fixedRow(
 
 Note that the total size of the nested columns is 9, the same as their parent column.
 
+### Responsive Design ###
 
+The Bootstrap grid system supports responsive css, which enables your application to automatically adapt it's layout for viewing on different sized devices. Responsive layout includes the following:
 
+1. Modifying the width of columns in the grid
+2. Stack elements instead of float wherever necessary
+3. Resize headings and text to be more appropriate for devices
 
+Responsive layout is enabled by default for all Shiny page types. To disable responsive layout you should pass `responsive = FALSE` to the `fluidPage()` or `fixedPage()` function.
 
+#### Supported Devices ####
 
+When responsive layout is enabled here is how the Bootstrap grid system adapts to various devices:
 
+&nbsp;  | Layout width  | Column width  | Gutter width
+------- | ------------- | ------------- | ---------------
+Large display | 1200px and up	| 70px |	30px
+Default |	980px and up | 60px |	20px
+Portrait tablets | 768px and above | 42px | 20px
+Phones to tablets |	767px and below |	Fluid columns, no fixed widths
+Phones	| 480px and below	| Fluid columns, no fixed widths
 
-
+Note that on smaller screen sizes fluid grid layout is automatically used even if the page uses fixed grid layout on larger screens.
 
