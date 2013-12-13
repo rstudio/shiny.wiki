@@ -4,9 +4,11 @@
 
 ### Overview ###
 
-While Shiny's high-level page layout functions address most scenarios, some applications will have more advanced layout requirements. Page layout in Shiny is built on top of the Bootstrap web framework. This guide is a translation of the official [Bootstrap 2 grid system](http://getbootstrap.com/2.3.2/scaffolding.html) documentation (with HTML code replaced by R code).
+While Shiny's high-level component layout functions address most scenarios, some applications will have more advanced layout requirements. Page layout in Shiny is built on top of the Bootstrap web framework. This guide is a translation of the official [Bootstrap 2 grid system](http://getbootstrap.com/2.3.2/scaffolding.html) documentation (with HTML code replaced by R code).
 
-Note that the functions described in this guide requires a development version of the Shiny package. You can install this version as follows:
+This guide is a companion to the [[Shiny Component Layout Guide]] which describes the higher level Shiny layout functions in more detail.
+
+Note that the functions described here require a development version of the Shiny package. You can install this version as follows:
 
 
 ```r
