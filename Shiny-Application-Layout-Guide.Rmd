@@ -24,7 +24,7 @@ devtools::install_github("rstudio/shiny", ref = "feature/bootstrap-layout")
 
 The sidebar layout is a useful starting point for considering more complex layouts. This layout provides a sidebar for inputs and a large main area for output:
 
-![Sidebar Layout](Shiny-Component-Layout-Guide-images/sidebarLayout.png)
+![Sidebar Layout](Shiny-Application-Layout-Guide-images/sidebarLayout.png)
 
 Here's the code used to create this layout:
 
@@ -66,7 +66,7 @@ sidebarLayout(position = "right",
 
 Often applications need to subdivide their user-interface into discrete sections. This can be accomplished using the `tabsetPanel()` function. For example:
 
-![Tabsets](Shiny-Component-Layout-Guide-images/tabsets.png)
+![Tabsets](Shiny-Application-Layout-Guide-images/tabsets.png)
 
 The code required to create this UI is:
 
@@ -106,7 +106,7 @@ tabsetPanel(position = "below",
 
 You may want to create a Shiny application that consists of multiple distinct sub-components (each with their own sidebar, tabsets, or other layout constructs). The `navbarPage()` function creates an application with a standard Bootstrap [Navbar](http://getbootstrap.com/2.3.2/components.html#navbar) at the top. For example:
 
-![Navbar Page](Shiny-Component-Layout-Guide-images/navbarPage.png)
+![Navbar Page](Shiny-Application-Layout-Guide-images/navbarPage.png)
 
 ```{r}
 shinyUI(navbarPage("My Application",
@@ -122,7 +122,7 @@ Note that the Shiny `tabPanel()` is used to specify the navigable components.
 
 You can add a second level of navigation to the page by using the `navbarMenu()` function. This adds a menu to the top level navbar which can in turn refer to additional tabPanels.
 
-![Navbar Menu](Shiny-Component-Layout-Guide-images/navbarMenu.png)
+![Navbar Menu](Shiny-Application-Layout-Guide-images/navbarMenu.png)
 
 ```{r}
 shinyUI(navbarPage("My Application",
@@ -176,7 +176,7 @@ The first parameter to the `column()` function is it's width (out of a total of 
 
 Here's an example of a UI with a plot at the top and three columns at the bottom that contain the inputs that drive the plot:
 
-![Column Layout](Shiny-Component-Layout-Guide-images/columnLayout.png)
+![Column Layout](Shiny-Application-Layout-Guide-images/columnLayout.png)
 
 The code required to implement this UI is as follows:
 
@@ -243,7 +243,7 @@ The Bootstrap grid system utilizes 12 columns which can be flexibly subdivided i
 
 For example, consider this high level page layout (the numbers displayed are columns out of a total of 12):
 
-![Fluid Grid](Shiny-Component-Layout-Guide-images/fluidGrid.png)
+![Fluid Grid](Shiny-Application-Layout-Guide-images/fluidGrid.png)
 
 To create this layout in a Shiny application you'd use the following code (note that the column widths within the fluid row add up to 12):
 
@@ -264,7 +264,7 @@ shinyUI(fluidPage(
 
 It's also possible to offset the position of columns to achieve more precise control over the location of UI elements. Move columns to the right by adding the `offset` parameter to the `column()` function. Each unit of offset increases the left-margin of a column by a whole column. Consider this layout:
 
-![Fluid Offsetting](Shiny-Component-Layout-Guide-images/fluidOffsetting.png)
+![Fluid Offsetting](Shiny-Application-Layout-Guide-images/fluidOffsetting.png)
 
 To create this layout in a Shiny application you'd using the following code:
 
@@ -294,7 +294,7 @@ shinyUI(fluidPage(
 
 When you nest columns within a fluid grid, each nested level of columns should add up to 12 columns. This is because the fluid grid uses percentages, not pixels, for setting widths. Consider this page layout:
 
-![Fluid Nesting](Shiny-Component-Layout-Guide-images/fluidNesting.png)
+![Fluid Nesting](Shiny-Application-Layout-Guide-images/fluidNesting.png)
 
 To create this layout in a Shiny application you'd use the following code:
 
@@ -356,7 +356,7 @@ shinyUI(fixedPage(
 
 In fixed grids the width of each nested column must add up to the number of columns in their parent. Here's a `fixedRow()` with a 9-wide column that contains two other columns of width 6 and 3:
 
-![Fixed Nesting](Shiny-Component-Layout-Guide-images/fixedNesting.png)
+![Fixed Nesting](Shiny-Application-Layout-Guide-images/fixedNesting.png)
 
 The create this row within a Shiny application you'd use the following code:
 
