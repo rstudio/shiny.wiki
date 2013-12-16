@@ -153,7 +153,7 @@ spacing between the first and second columns.
 3. The page doesn't include a `titlePanel()` so the title is specified as an 
 explicit argument to `fluidPage()`.
 
-Grid layouts can be used anywhere within a `fluidPage()` and can even be nested within each other. You can find out more about grid layouts in the [Grid Layouts in Depth](#grid-layouts-in-depth) section below.
+Grid layouts can be used anywhere within a `fluidPage()` and can even be nested within each other. You can find out more about grid layouts in the [Grid Layouts in Depth](Shiny-Application-Layout-Guide#grid-layouts-in-depth) section below.
 
 
 ### Tabsets ###
