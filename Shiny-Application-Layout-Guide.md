@@ -6,13 +6,13 @@
 
 Shiny includes a number of facilities for laying out the components of an application. This guide describes the following application layout features:
 
-1. Creating a simple application with a sidebar for inputs and a large main area for output (this is the default layout used in most Shiny examples).
+1. The simple default layout with a sidebar for inputs and a large main area for output.
 
-1. Creating tabsets with the `tabsetPanel()` function
+2. Custom application layouts using the Shiny grid layout system.
 
-2. Creating applications with multiple top-level components using the `navbarPage()` function.
+3. Segmenting layouts using the `tabsetPanel()` and `navlistPanel()` functions.
 
-3. Custom layout of user interface elements using a grid layout (rows and columns).
+4. Creating applications with multiple top-level components using the `navbarPage()` function.
 
 Note that the functions described here require a development version of the Shiny package. You can install this version as follows:
 
@@ -67,7 +67,7 @@ sidebarLayout(position = "right",
 ```
 
 
-### Grid Layouts ###
+### Grid Layout ###
 
 The familiar `sidebarLayout()` described above makes use of Shiny's lower-level grid layout functions. Rows are created by the `fluidRow()` function and include columns defined by the `column()` function. Column widths are based on the Bootstrap 12-wide grid system, so should add up to 12 within a `fluidRow()` container. 
 
@@ -153,7 +153,8 @@ spacing between the first and second columns.
 3. The page doesn't include a `titlePanel()` so the title is specified as an 
 explicit argument to `fluidPage()`.
 
-Grid layouts can be used anywhere within a `fluidPage()` and can even be nested within each other. 
+Grid layouts can be used anywhere within a `fluidPage()` and can even be nested within each other. You can find out more about grid layouts in the [Grid Layouts in Depth](#grid-layouts-in-depth) section below.
+
 
 ### Tabsets ###
 
