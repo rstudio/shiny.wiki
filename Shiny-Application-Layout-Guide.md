@@ -201,6 +201,35 @@ tabsetPanel(position = "below",
 
 
 
+### Navlists ###
+
+When you have more than a handful of tabPanels the `navlistPanel()` may be a good alternative to `tabsetPanel()`. A navlist presents the various components as a sidebar list rather than using tabs. It also supports section heading and separators for longer lists. Here's an example of a `navlistPanel()`:
+
+![Navlist Panel](Shiny-Application-Layout-Guide-images/navlistPanel.png)
+
+The code required to implement this is as follows (note that the tabPanels are empty to keep the example uncluttered, typically they'd include additional UI elements):
+
+
+```r
+shinyUI(fluidPage(
+  
+  titlePanel("Application Title"),
+  
+  navlistPanel(
+    "Header A",
+    tabPanel("Component 1"),
+    tabPanel("Component 2"),
+    "Header B",
+    tabPanel("Component 3"),
+    tabPanel("Component 4"),
+    "-----",
+    tabPanel("Component 5")
+  )
+))
+```
+
+
+
 ### Navbar Pages ###
 
 You may want to create a Shiny application that consists of multiple distinct sub-components (each with their own sidebar, tabsets, or other layout constructs). The `navbarPage()` function creates an application with a standard Bootstrap [Navbar](http://getbootstrap.com/2.3.2/components.html#navbar) at the top. For example:
