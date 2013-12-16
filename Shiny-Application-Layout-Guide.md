@@ -4,13 +4,15 @@
 
 ### Overview ###
 
-Shiny includes a number of facilities for laying out the components of an application. The default layout is a simple page with a sidebar and main output area and this serves many applications well. However, as applications get larger, more complex, or acquire more customized presentation requirements the simple default layout is too limiting. This guide describes the Shiny features that can be used to create more sophisticated component layouts, including:
+Shiny includes a number of facilities for laying out the components of an application. This guide describes the following application layout features:
+
+1. Creating a simple application with a sidebar for inputs and a large main area for output (this is the default layout used in most Shiny examples).
 
 1. Creating tabsets with the `tabsetPanel()` function
 
 2. Creating applications with multiple top-level components using the `navbarPage()` function.
 
-3. Custom layout of user interface elements using rows and columns.
+3. Custom layout of user interface elements using a grid layout (rows and columns).
 
 Note that the functions described here require a development version of the Shiny package. You can install this version as follows:
 
@@ -22,7 +24,7 @@ devtools::install_github("rstudio/shiny", ref = "feature/bootstrap-layout")
 
 ### Sidebar Layout ###
 
-The sidebar layout is a useful starting point for considering more complex layouts. This layout provides a sidebar for inputs and a large main area for output:
+The sidebar layout is a useful starting point for most applications. This layout provides a sidebar for inputs and a large main area for output:
 
 ![Sidebar Layout](Shiny-Application-Layout-Guide-images/sidebarLayout.png)
 
@@ -65,103 +67,11 @@ sidebarLayout(position = "right",
 ```
 
 
-
-### Tabsets ###
-
-Often applications need to subdivide their user-interface into discrete sections. This can be accomplished using the `tabsetPanel()` function. For example:
-
-![Tabsets](Shiny-Application-Layout-Guide-images/tabsets.png)
-
-The code required to create this UI is:
-
-
-```r
-shinyUI(fluidPage(
-
-  titlePanel("Tabsets"),
-
-  sidebarLayout(
-    
-    sidebarPanel(
-      # Inputs excluded for brevity
-    ),
-  
-    mainPanel(
-      tabsetPanel(
-        tabPanel("Plot", plotOutput("plot")), 
-        tabPanel("Summary", verbatimTextOutput("summary")), 
-        tabPanel("Table", tableOutput("table"))
-      )
-    )
-  )
-))
-```
-
-
-Tabs can be located above (the default), below, left, or to the right of tab content. For example, to position the tabs below the tab content you would use this code:
-
-
-```r
-tabsetPanel(position = "below",
-  tabPanel("Plot", plotOutput("plot")), 
-  tabPanel("Summary", verbatimTextOutput("summary")), 
-  tabPanel("Table", tableOutput("table"))
-)
-```
-
-
-### Navbar Pages ###
-
-You may want to create a Shiny application that consists of multiple distinct sub-components (each with their own sidebar, tabsets, or other layout constructs). The `navbarPage()` function creates an application with a standard Bootstrap [Navbar](http://getbootstrap.com/2.3.2/components.html#navbar) at the top. For example:
-
-![Navbar Page](Shiny-Application-Layout-Guide-images/navbarPage.png)
-
-
-```r
-shinyUI(navbarPage("My Application",
-  tabPanel("Component 1"),
-  tabPanel("Component 2"),
-  tabPanel("Component 3")
-))
-```
-
-
-Note that the Shiny `tabPanel()` is used to specify the navigable components. 
-
-#### Secondary Navigation ###
-
-You can add a second level of navigation to the page by using the `navbarMenu()` function. This adds a menu to the top level navbar which can in turn refer to additional tabPanels.
-
-![Navbar Menu](Shiny-Application-Layout-Guide-images/navbarMenu.png)
-
-
-```r
-shinyUI(navbarPage("My Application",
-  tabPanel("Component 1"),
-  tabPanel("Component 2"),
-  navbarMenu("More",
-    tabPanel("Sub-Component A"),
-    tabPanel("Sub-Component B"))
-))
-```
-
-
-#### Additional Options ####
-
-There are several other arguments to `navbarPage()` that provide additional measures of customization:
- 
-Argument         | Description
----------------- | --------------------------------
-header           | Tag of list of tags to display as a common header above all tabPanels.
-footer           | Tag or list of tags to display as a common footer below all tabPanels
-inverse          | `TRUE` to use a dark background and light text for the navigation bar
-collapsable      | `TRUE` to automatically collapse the navigation elements into a menu when the width of the browser is less than 940 pixels (useful for viewing on smaller touchscreen device)
-
 ### Grid Layouts ###
 
-The familiar `sidebarLayout()` described above makes use of Shiny's lower-level grid layout functions. Grid rows are created by the `fluidRow()` function and include columns defined by the `column()` function. Column widths are based on the Bootstrap 12-wide grid system, so should add up to 12 within a `fluidRow()` container. 
+The familiar `sidebarLayout()` described above makes use of Shiny's lower-level grid layout functions. Rows are created by the `fluidRow()` function and include columns defined by the `column()` function. Column widths are based on the Bootstrap 12-wide grid system, so should add up to 12 within a `fluidRow()` container. 
 
-To illustrate, here's the standard sidebar layout implemented using the `fluidRow()`, `column()` and `wellPanel()` functions:
+To illustrate, here's the sidebar layout implemented using the `fluidRow()`, `column()` and `wellPanel()` functions:
 
 
 ```r
@@ -245,8 +155,100 @@ explicit argument to `fluidPage()`.
 
 Grid layouts can be used anywhere within a `fluidPage()` and can even be nested within each other. 
 
-#### Fluid vs. Fixed Layout ####
+### Tabsets ###
 
+Often applications need to subdivide their user-interface into discrete sections. This can be accomplished using the `tabsetPanel()` function. For example:
+
+![Tabsets](Shiny-Application-Layout-Guide-images/tabsets.png)
+
+The code required to create this UI is:
+
+
+```r
+shinyUI(fluidPage(
+
+  titlePanel("Tabsets"),
+
+  sidebarLayout(
+    
+    sidebarPanel(
+      # Inputs excluded for brevity
+    ),
+  
+    mainPanel(
+      tabsetPanel(
+        tabPanel("Plot", plotOutput("plot")), 
+        tabPanel("Summary", verbatimTextOutput("summary")), 
+        tabPanel("Table", tableOutput("table"))
+      )
+    )
+  )
+))
+```
+
+
+Tabs can be located above (the default), below, left, or to the right of tab content. For example, to position the tabs below the tab content you would use this code:
+
+
+```r
+tabsetPanel(position = "below",
+  tabPanel("Plot", plotOutput("plot")), 
+  tabPanel("Summary", verbatimTextOutput("summary")), 
+  tabPanel("Table", tableOutput("table"))
+)
+```
+
+
+
+### Navbar Pages ###
+
+You may want to create a Shiny application that consists of multiple distinct sub-components (each with their own sidebar, tabsets, or other layout constructs). The `navbarPage()` function creates an application with a standard Bootstrap [Navbar](http://getbootstrap.com/2.3.2/components.html#navbar) at the top. For example:
+
+![Navbar Page](Shiny-Application-Layout-Guide-images/navbarPage.png)
+
+
+```r
+shinyUI(navbarPage("My Application",
+  tabPanel("Component 1"),
+  tabPanel("Component 2"),
+  tabPanel("Component 3")
+))
+```
+
+
+Note that the Shiny `tabPanel()` is used to specify the navigable components. 
+
+#### Secondary Navigation ###
+
+You can add a second level of navigation to the page by using the `navbarMenu()` function. This adds a menu to the top level navbar which can in turn refer to additional tabPanels.
+
+![Navbar Menu](Shiny-Application-Layout-Guide-images/navbarMenu.png)
+
+
+```r
+shinyUI(navbarPage("My Application",
+  tabPanel("Component 1"),
+  tabPanel("Component 2"),
+  navbarMenu("More",
+    tabPanel("Sub-Component A"),
+    tabPanel("Sub-Component B"))
+))
+```
+
+
+#### Additional Options ####
+
+There are several other arguments to `navbarPage()` that provide additional measures of customization:
+ 
+Argument         | Description
+---------------- | --------------------------------
+header           | Tag of list of tags to display as a common header above all tabPanels.
+footer           | Tag or list of tags to display as a common footer below all tabPanels
+inverse          | `TRUE` to use a dark background and light text for the navigation bar
+collapsable      | `TRUE` to automatically collapse the navigation elements into a menu when the width of the browser is less than 940 pixels (useful for viewing on smaller touchscreen device)
+
+### Grid Layouts in Depth ###
+ 
 There are two types of Bootstrap grids, fluid and fixed. The examples so far have used the fluid grid system exclusively and that's the system that's recommended for most applications (and the default for Shiny functions like `navbarPage()` and `sidebarLayout()`).
 
 Both grid systems use a flexibly sub-dividable 12-column grid for layout. The fluid system always occupies the full width of the web page and re-sizes it's components dynamically as the size of the page changes. The fixed system occupies a fixed width of 940 pixels by default and may assume other widths when Bootstrap responsive layout kicks in (e.g. when on a tablet).
