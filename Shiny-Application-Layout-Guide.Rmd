@@ -408,7 +408,7 @@ fixedRow(
 
 Note that the total size of the nested columns is 9, the same as their parent column.
 
-### Responsive Design ###
+### Responsive Layout ###
 
 The Bootstrap grid system supports responsive css, which enables your application to automatically adapt it's layout for viewing on different sized devices. Responsive layout includes the following:
 
@@ -431,6 +431,30 @@ Phones to tablets |	767px and below |	Fluid (no fixed widths) | Fluid (no fixed 
 Phones	| 480px and below	| Fluid (no fixed widths) | Fluid (no fixed widths)
 
 Note that on smaller screen sizes fluid columns widths are used automatically even if the page uses fixed grid layout.
+
+### Application Themes ###
+
+Shiny applications inherit the default visual theme of the Bootstrap web framework upon which Shiny is based. If you want to change the look of your application it's possible to specify an alternate Bootstrap theme. You can do this using the `theme` parameter to the `fluidPage()`, `fixedPage()`, or `navbarPage()` function, which specifies an alternative Bootstrap CSS stylesheet to use for the application.
+
+Bootstrap themes are typically specified using a single CSS source file (although it's possible for them to have associated images, css, or fonts as well). If you've saved a theme at the location `www/bootstrap.css` within your application directory then you would link it in using this code:
+
+```{r}
+shinyUI(fluidPage(theme = "bootstrap.css",
+                  
+  titlePanel("My Application")
+  
+  # application UI              
+))
+```
+
+When importing a theme it's important to make sure that it's compatible with Bootstrap 2.3.2 (the version used by Shiny) rather than Bootstrap 3. One popular source of Bootstrap 2.3.2 themes is [Bootswatch](http://bootswatch.com/2/) but there are many others. 
+
+
+
+
+
+
+
 
 
 
