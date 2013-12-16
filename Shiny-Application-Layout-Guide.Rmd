@@ -16,10 +16,10 @@ Shiny includes a number of facilities for laying out the components of an applic
 
 4. Creating applications with multiple top-level components using the `navbarPage()` function.
 
-Note that the functions described here require a development version of the Shiny package. You can install this version as follows:
+Note that the functions described here require the development version of the Shiny package. You can install this version as follows:
 
 ```{r, eval=FALSE}
-devtools::install_github("rstudio/shiny", ref = "feature/bootstrap-layout")
+devtools::install_github("shiny", "rstudio")
 ```
 
 ### Sidebar Layout ###
