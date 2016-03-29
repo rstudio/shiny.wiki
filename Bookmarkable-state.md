@@ -117,6 +117,10 @@ I'm not as confident about the custom callbacks; these are scoped by name, so it
 
 Maybe the upshot is that fetching input values from a restore context is non-namespace-aware, but fetching custom values and files is namespace-aware.
 
+### Tabs, navbar page, navlist
+
+For the purposes of bookmarkable state, these are just the same as any other inputs. They will need explicit `id` set, but other than that it should just work as normal.
+
 
 ## TODO
 
