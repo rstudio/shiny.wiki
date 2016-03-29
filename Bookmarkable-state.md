@@ -1,3 +1,5 @@
+(Some code is sketched out at [@joe/feature/bookmarkable-state](https://github.com/rstudio/shiny/compare/joe/feature/bookmarkable-state))
+
 ## Goal
 
 Let users bookmark/share a URL that reflects the current state of the app.
@@ -105,9 +107,19 @@ server <- function(input, output, session) {
 }
 ```
 
+### Modules
 
-TODO: How to restore a fileInput? (both visually and getting `input$file` to have the right contents)
+It should work with modules. :)
 
-TODO: Can we restore plot brushes? Leaflet most-recent-click?
+The `xxxInput` functions should "just work" I believe. The restore context objects should be passed straight through AFAICT.
 
-TODO: What happens as app evolves (new inputs added)? Do we care? Are there best practices we can share?
+I'm not as confident about the custom callbacks; these are scoped by name, so it seems like at least part of the restore context will need to be namespace-aware.
+
+Maybe the upshot is that fetching input values from a restore context is non-namespace-aware, but fetching custom values and files is namespace-aware.
+
+
+## TODO
+
+- How to restore a fileInput? (both visually and getting `input$file` to have the right contents)
+- Can we restore plot brushes? Leaflet most-recent-click?
+- What happens as app evolves (new inputs added)? Do we care? Are there best practices we can share?
