@@ -24,7 +24,7 @@ Within the Windows VM, the Shiny app should be accessible at http://192.168.1.23
 One control that isn't necessarily well-behaved is `fileInput`. This control only works for Internet Explorer versions 9 and below when the application that uses it is running on [Shiny Server](https://github.com/rstudio/shiny-server) or [RStudio Connect](https://www.rstudio.com/products/connect/)
  ("RSC").
 
-## Deploying test Shiny apps to RSC
+### Deploying test Shiny apps to RSC
 
 1. First, configure `Global Options > Publishing` to add your RSC server as a publishing option. For details on this see the User Guide section after logging into RSC with your browser.
 1. Commit your Shiny changes on a branch.
@@ -32,6 +32,6 @@ One control that isn't necessarily well-behaved is `fileInput`. This control onl
 1. Run `devtools::install_github(“rstudio/shiny@branchname”)`
 1. Deploy the app with the Publish button.
 
-## Deploying test Shiny apps to local Shiny Server
+### Deploying test Shiny apps to local Shiny Server
 
 TODO
