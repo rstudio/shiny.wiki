@@ -11,13 +11,13 @@ However, depending on the Windows VM's networking settings, the server may not b
 One reliable way to connect to the host from the VM is to configure the VM to use NAT. Then, on the host, run: 
 
 ```R
-runApp(shinyApp(ui = ui, server = server), host = "192.168.1.234", port = 8080)
+shinyApp(ui = ui, server = server, options = list(host = "0.0.0.0", port = 8080))
 ```
 where
-* `192.168.1.234` is the host's address on the local network
+
 * `8080` is an arbitrary but memorable port higher than 1000
 
-Within the Windows VM, the Shiny app should be accessible at http://192.168.1.234:8080
+Within the Windows VM, the Shiny app should be accessible at http://192.168.1.234:8080, where `192.168.1.234` is the host's local network port.
 
 ## `fileInput` from Windows
 
@@ -29,7 +29,7 @@ One control that isn't necessarily well-behaved is `fileInput`. This control onl
 1. First, configure `Global Options > Publishing` to add your RSC server as a publishing option. For details on this see the User Guide section after logging into RSC with your browser.
 1. Commit your Shiny changes on a branch.
 1. Push the changes to GitHub.
-1. Run `devtools::install_github(“rstudio/shiny@branchname”)`
+1. Run `devtools::install_github(“user/shiny@branchname”)` where `user` is a GitHub name or organization and `branchname` is the branch with changes.
 1. Deploy the app with the Publish button.
 
 ### Deploying test Shiny apps to local Shiny Server
