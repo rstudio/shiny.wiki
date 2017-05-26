@@ -8,7 +8,7 @@ The easiest way to run a [Single-file Shiny App](https://shiny.rstudio.com/artic
 
 However, depending on the Windows VM's networking settings, the server may not be accessible.
 
-One way to connect to the host from the VM is to configure the VM to use NAT. Then, on the host, run: 
+One reliable way to connect to the host from the VM is to configure the VM to use NAT. Then, on the host, run: 
 
 ```R
 runApp(shinyApp(ui = ui, server = server), host = "192.168.1.234", port = 8080)
