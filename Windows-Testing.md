@@ -29,7 +29,7 @@ One control that isn't necessarily well-behaved is `fileInput`. This control onl
 1. First, configure `Global Options > Publishing` to add your RSC server as a publishing option. For details on this see the User Guide section after logging into RSC with your browser.
 1. Commit your Shiny changes on a branch.
 1. Push the changes to GitHub.
-1. Run `devtools::install_github(“rstudio/shiny@branchname”)
+1. Run `devtools::install_github(“rstudio/shiny@branchname”)`
 1. Deploy the app with the Publish button.
 
 ## Deploying test Shiny apps to local Shiny Server
