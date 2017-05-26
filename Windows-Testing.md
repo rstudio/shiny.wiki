@@ -17,7 +17,7 @@ where
 
 * `8080` is an arbitrary but memorable port higher than 1000
 
-Within the Windows VM, the Shiny app should be accessible at http://192.168.1.234:8080, where `192.168.1.234` is the host's local network port.
+Within the Windows VM, the Shiny app should be accessible at http://x.x.x.x:8080, where `x.x.x.x` is the host's local network port. It should look something like `192.168.1.234`. On a Mac you can see your machine's interfaces and their addresses by running `ifconfig -a` in a terminal.
 
 ## `fileInput` from Windows
 
