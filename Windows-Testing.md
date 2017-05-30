@@ -34,4 +34,4 @@ One control that isn't necessarily well-behaved is `fileInput`. This control onl
 
 ### Deploying test Shiny apps to local Shiny Server
 
-TODO
+See `Running the image > Option 3` in the [Running development version of Shiny in Shiny Server in Docker](https://github.com/rstudio/shiny-examples/tree/master/docker) document.
