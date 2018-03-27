@@ -92,7 +92,7 @@ Increasing the signal/noise ratio of the call stack inherently means we are bein
 
 We take a multipart approach to denoising, using a combination of heuristics and manual instrumentation.
 
-1. **Trim information-free frames from the bottom.** Most stack traces end with some combination of `stop`, `.handleSimpleError`, and `h`. These do not provide any distinct information, so we drop them.
+1. **Trim information-free frames from the bottom.** Most stack traces end with some combination of `stop`, `.handleSimpleError`, and `h`. These do not provide any distinct information, so we drop them. (Implemented in `dropTrivialFrames()`)
 2. **Look for `..stacktraceoff..` and `..stacktraceon..` calls,** and trim all the stack trace frames between them (inclusive). These are calls that are manually inserted by the Shiny maintainers (although they can in theory be inserted by anyone). More details below.
 3. **Use `lobstr::cst` style tree pruning.** More details below.
 
@@ -105,7 +105,7 @@ Shiny includes two exported functions, `..stacktraceoff/on..`, whose entire impl
 ..stacktraceon.. <- function(expr) expr
 ```
 
-They are used for no other reason than to take up a stack frame, providing hints for the denoiser code. The denoiser starts out at the top of the stack (assuming stacks grow downward) with a counter value of 1. Every `..stacktraceoff..` call decreases the counter value by one, and every `..stacktraceon..` call increases it by one. Any stack frames encountered while the counter value <= 0 are dropped.
+They are used for no other reason than to take up a stack frame, providing hints for the denoiser code. The denoiser starts out at the top of the stack (assuming stacks grow downward) with a counter value of 1. Every `..stacktraceoff..` call decreases the counter value by one, and every `..stacktraceon..` call increases it by one. Any stack frames encountered while the counter value <= 0 are dropped. (Implemented in `stripStackTraces()` and `stripOneStackTrace()`)
 
 Shiny calls `..stacktraceoff..` pretty soon after `runApp`, and calls `..stacktraceon..` only when entering into output renderers, reactive expressions/observers, and other generally user-provided code blocks.
 
@@ -184,3 +184,7 @@ c <- function() {
 Because the evaluation of `lobstr::cst()` is performed in `b()`, its lexical scope, but it is evaluated while `a()` is on the stack, we now have a tree instead of a linked list.
 
 The second insight Hadley had was that when you're viewing these call stack trees, only the last branch of every node is likely to be interesting when you're trying to track down an error. In a call like `foo(bar())`, if `bar()` throws an error, it's unlikely that you'll lose much information by removing `foo()` from the call stack. Empirically, it seems like in these cases, the discarded (`foo()`) function is usually something like `try`, `tryCatch`, `withCallingHandlers`, `with_promise_domain`; these functions add a lot of noise to the stack but aren't much help in tracking down the source of the error.
+
+While this type of pruning is inspired by `lobstr::cst`, we don't actually take a lobstr dependency, but have our own implementation in `pruneStackTrace()`.
+
+## Formatting
