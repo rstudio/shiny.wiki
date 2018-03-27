@@ -1,0 +1,155 @@
+# Stack traces in R
+
+Stack traces are a critically important tool for Shiny app authors to find sources of errors in their apps.
+
+Out of the box, R has "tracebacks", which are of limited utility for Shiny. Tracebacks contain the same information as stack traces, but they are only collected when an error hits the top-level. Exceptions that are caught before the top-level do not have any traceback information available, and since Shiny doesn't want most errors to escape to the top-level (halting the app) we need a different way to get this info.
+
+We can decompose the stack trace handling in Shiny into three parts: **capturing**, **denoising**, and **formatting**.
+
+## Capturing
+
+Most other programming languages capture stack trace information at the time an error is generated, and that information is included in the error object. R doesn't do this, but fortunately it gives us the two tools we need to do it ourselves:
+
+- `withCallingHandlers()` lets us set up a callback that will be invoked at the time an error is created, before the stack is unwound;
+- `sys.calls()` gives us the call stack.
+
+So we set up a calling handler that calls `sys.calls()` and saves it on the error object, then rethrows the error:
+
+```R
+captureStackTraces <- function(expr) {
+  withCallingHandlers(
+    expr,
+    error = function(e) {
+      if (is.null(attr(e, "stack.trace", exact = TRUE))) {
+        attr(e, "stack.trace") <- sys.calls()
+        stop(e)
+      }
+    }
+  )
+}
+```
+
+Note that if the stack trace info has already been captured, then the calling handler is a no-op. This allows `captureStackTraces` to be re-entrant, and you can also rethrow an error multiple times without losing its original stack trace (as the original stack trace is likely to be the most relevant one).
+
+Be aware that `withCallingHandlers` cannot pierce `tryCatch` calls; that is, if the `expr` above involves a `tryCatch` somewhere inside of it, the calling handler will not be invoked. Therefore, everywhere Shiny uses `tryCatch` it must also use `captureStackTraces` directly inside.
+
+### Promises: deep stack traces
+
+Shiny's support for promises significantly complicates the stack trace story. Consider the following example:
+
+```R
+ 1. asyncOp1 <- function() {
+ 2.   future({ cars }) %...>% {
+ 3.     stop("boom")
+ 4.   }
+ 5. }
+ 6. 
+ 7. asyncOp2 <- function() {
+ 8.   asyncOp1() %...>%
+ 9.     print()
+10. }
+```
+
+If this code is run in Shiny, a promises-naive stack trace will include the top part of the stack, up to Shiny's run-loop (`serviceApp`) or so, and then immediately descend into some promise-related machinery, then point to the error at line 3. We miss the fact that `asyncOp2` and `asyncOp1` are conceptually the callers, because they are no longer on R's stack at the time the error is actually created.
+
+Deep stack traces give us the ability to track a promise's caller hierarchy even across `%...>%` invocations. It does this by maintaining a list of stack traces in `.globals$deepStack`. Whenever a `%...>%` (or `then`, etc.) is encountered (i.e. "subscription time") then a local snapshot of `.globals$deepStack` is taken. When the bound handler is actually invoked ("fulfill/reject time"), its local snapshot (again, a list of stack traces) is appended with `list(sys.calls())` (the current stack trace) and this combined value *temporarily replaces* `.globals$deepStack`.
+
+The code in question is implemented in `createStackTracePromiseDomain` and it looks like this (see [Promise Domains](https://gist.github.com/jcheng5/b1c87bb416f6153643cd0470ac756231) if you're not familiar with how they work):
+
+```r
+wrapOnFulfilled = function(onFulfilled) {
+  force(onFulfilled)
+  # Subscription time
+  if (deepStacksEnabled()) {
+    currentStack <- formatStackTrace(sys.calls())
+    currentDeepStack <- .globals$deepStack
+  }
+  function(...) {
+    # Fulfill time
+    if (deepStacksEnabled()) {
+      origDeepStack <- .globals$deepStack
+      .globals$deepStack <- c(currentDeepStack, list(currentStack))
+      on.exit(.globals$deepStack <- origDeepStack, add = TRUE)
+    }
+
+    withCallingHandlers(
+      onFulfilled(...),
+      error = doCaptureStack
+    )
+  }
+}
+```
+
+and `wrapOnRejected` is almost identical.
+
+When an error actually occurs (`doCaptureStack`) then the value of `.globals$deepStack` is copied into an attribute on the condition object, just like we did with `stack.trace` above. This gives us all the information we will need in the denoising and printing steps.
+
+The key insight to making this all work is the separation of subscription time and fulfill time. By taking a snapshot at subscription time and applying it at fulfill time, we get a relationship that looks a whole lot like lexical scoping. My original thought was to take a snapshot whenever `later::later()` was invoked, and apply it at `later::run_now` time. But it turns out that this approach does not capture `asyncOp1` and `asyncOp2` in the calls above, as they are not part of the call stack when the `future` completion is noticed by its promise object.
+
+## Denoising
+
+Unlike, say, Java programmers, R users are not accustomed to huge call stacks with tons of framework and library functions. We try to hide as much of the call stack as possible, to be less intimidating to the user at what is likely a stressful moment in their day.
+
+Increasing the signal/noise ratio of the call stack inherently means we are being less accurate about what is actually running at the time of the error. What we value is the ability for them to determine where _in their code_ the problem is likely to lie.
+
+We take a multipart approach to denoising, using a combination of heuristics and manual instrumentation.
+
+1. **Trim information-free frames from the bottom.** Most stack traces end with some combination of `stop`, `.handleSimpleError`, and `h`. These do not provide any distinct information, so we drop them.
+2. **Look for `..stacktraceoff..` and `..stacktraceon..` calls,** and trim all the stack trace frames between them (inclusive). These are calls that are manually inserted by the Shiny maintainers (although they can in theory be inserted by anyone). More details below.
+3. **Use `lobstr::cst` style tree pruning.** More details below.
+
+### Manual instrumentation with `..stacktraceoff/on..`
+
+Shiny includes two exported functions, `..stacktraceoff/on..`, whose entire implementation is literally:
+
+```r
+..stacktraceoff.. <- function(expr) expr
+..stacktraceon.. <- function(expr) expr
+```
+
+They are used for no other reason than to take up a stack frame, providing hints for the denoiser code. The denoiser starts out at the top of the stack (assuming stacks grow downward) with a counter value of 1. Every `..stacktraceoff..` call decreases the counter value by one, and every `..stacktraceon..` call increases it by one. Any stack frames encountered while the counter value <= 0 are dropped.
+
+Shiny calls `..stacktraceoff..` pretty soon after `runApp`, and calls `..stacktraceon..` only when entering into output renderers, reactive expressions/observers, and other generally user-provided code blocks.
+
+This approach works, but it's fragile, and isn't precise enough to remove every last frame we'd like it to.
+
+#### Manual instrumentation with deep stack traces
+
+Deep stack traces present an additional challenge for `..stacktraceoff/on..`, as you can see in the following example:
+
+```r
+read_data_async <- function(user_provided_callback) {
+  ..stacktraceoff..(
+    future({ ... }) %...>% {
+      ..stacktraceon..(user_provided_callback(.))
+    }
+  )
+}
+```
+
+The `..stacktraceoff..`/`..stacktraceon..` are intended to pair up, but `..stacktraceoff..` and `..stacktraceon..` are actually never on the same stack trace--the former will be on one of the deep stack traces when `user_provided_callback` is invoked. Therefore, for stacktraceoff/on purposes, the active stack trace and all of its corresponding deep stack traces are all lined up end-to-end, starting with the oldest, and the same on/off counter variable is shared across all the traces. In the example above, everything after `..stacktraceoff..` on the deep stack and leading up to the `..stacktraceon..` on the active stack will be stripped.
+
+### Tree pruning with `lobstr::cst`
+
+@hadley and @lionel- had the insight that whenever you use `sys.calls()`, you can also grab `sys.parents()` and use it to turn the traditionally linear stack trace into a tree. Each frame of the stack trace has two different types of parents: 1) the immediately preceding stack frame is what caused the current call to be evaluated, and 2) the `sys.parents()` is the stack frame _where_ the current call is evaluated. For most frames, these two types of parents are in fact the same frame, that is, the stack frame that caused the current call to be evaluated is also the environment where that call is evaluated. If this is the case down the whole stack frame, you get a pretty linear tree, basically a linked list:
+
+```r
+a <- function() {
+  lobstr::cst()
+}
+b <- function() {
+  a()
+}
+c <- function() {
+  b()
+}
+```
+
+```
+> c()
+█
+└─c()
+  └─b()
+    └─a()
+      └─lobstr::cst()
+```
