@@ -129,9 +129,15 @@ read_data_async <- function(user_provided_callback) {
 
 The `..stacktraceoff..`/`..stacktraceon..` are intended to pair up, but `..stacktraceoff..` and `..stacktraceon..` are actually never on the same stack trace--the former will be on one of the deep stack traces when `user_provided_callback` is invoked. Therefore, for stacktraceoff/on purposes, the active stack trace and all of its corresponding deep stack traces are all lined up end-to-end, starting with the oldest, and the same on/off counter variable is shared across all the traces. In the example above, everything after `..stacktraceoff..` on the deep stack and leading up to the `..stacktraceon..` on the active stack will be stripped.
 
+#### Stack trace floor
+
+One last complication: Shiny calls `..stacktraceoff..` pretty close to the top of the stack, right around `runApp`. Somewhere in the middle, it calls `later::run_now` (via `shiny::serviceApp` and `httpuv::service`). The `run_now` call is ground zero for any async callbacks (such as promise handlers), so conceptually the stack trace for an async callback should start at `run_now`. But with Shiny, the stack trace starts at `runApp`, includes `..stacktraceoff..`, a bunch of other stuff, and finally `run_now`; this chunk of stack trace will be present in every active stack and every deep stack produced by a working Shiny app. When we line up the active stack trace and its deep stack traces end-to-end, as described in the previous paragraph, we don't want to retain this "common" chunk, because 1) it's unnecessary noise and 2) it has a `..stacktraceoff..` that will throw off our counts. For all but the oldest deep stack, we want to remove it. To accomplish this, we add another marker function `..stacktracefloor..()` and put that around the level of `later::run_now`; and for all but the oldest deep stack, we strip from the top of the stack trace to `..stacktracefloor..`.
+
 ### Tree pruning with `lobstr::cst`
 
-@hadley and @lionel- had the insight that whenever you use `sys.calls()`, you can also grab `sys.parents()` and use it to turn the traditionally linear stack trace into a tree. Each frame of the stack trace has two different types of parents: 1) the immediately preceding stack frame is what caused the current call to be evaluated, and 2) the `sys.parents()` is the stack frame _where_ the current call is evaluated. For most frames, these two types of parents are in fact the same frame, that is, the stack frame that caused the current call to be evaluated is also the environment where that call is evaluated. If this is the case down the whole stack frame, you get a pretty linear tree, basically a linked list:
+Hadley had the insight that whenever you use `sys.calls()`, you can also grab `sys.parents()` and use it to turn the traditionally linear stack trace into a tree. Each frame of the stack trace has two different types of parents: 1) the immediately preceding stack frame is what caused the current call to be evaluated, and 2) the `sys.parents()` is the stack frame _where_ the current call is evaluated.
+
+For most frames, these two types of parents are in fact the same frame, that is, the stack frame that caused the current call to be evaluated is also the environment where that call is evaluated. If this is the case down the whole stack frame, you get a pretty linear tree, basically a linked list:
 
 ```r
 a <- function() {
@@ -153,3 +159,30 @@ c <- function() {
     └─a()
       └─lobstr::cst()
 ```
+
+What can cause the identities of the two parents to diverge, is delayed evaluation of function arguments. In the following example, we've moved the call to `lobstr::cst()` out of `a`; instead, it's passed into `a` by `b`.
+
+```r
+a <- function(x) {
+  x
+}
+b <- function() {
+  a(lobstr::cst())
+}
+c <- function() {
+  b()
+}
+```
+
+```
+> c()
+█
+└─c()
+  └─b()
+    ├─a(lobstr::cst())
+    └─lobstr::cst()
+```
+
+Because the evaluation of `lobstr::cst()` is performed in `b()`, its lexical scope, but it is evaluated while `a()` is on the stack, we now have a tree instead of a linked list.
+
+The second insight Hadley had was that when you're viewing these call stack trees, only the last branch of every node is likely to be interesting when you're trying to track down an error. In a call like `foo(bar())`, if `bar()` throws an error, it's unlikely that you'll lose much information by removing `foo()` from the call stack. Empirically, it seems like in these cases, the discarded (`foo()`) function is usually something like `try`, `tryCatch`, `withCallingHandlers`, `with_promise_domain`; these functions add a lot of noise to the stack but aren't much help in tracking down the source of the error.
