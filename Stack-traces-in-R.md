@@ -2,6 +2,8 @@ Stack traces are a critically important tool for Shiny app authors to find sourc
 
 Out of the box, R has "tracebacks", which are of limited utility for Shiny. Tracebacks contain the same information as stack traces, but they are only collected when an error hits the top-level. Exceptions that are caught before the top-level do not have any traceback information available, and since Shiny doesn't want most errors to escape to the top-level (halting the app) we need a different way to get this info.
 
+Since version 0.13.0, Shiny has had features for capturing and printing stack traces when errors occur in most places in a Shiny app. Significant improvements were made in Shiny 1.1 (promises support, CST pruning, colored output). These features are part of the Shiny package itself currently, but make sense to extract to a separate package to support other runloop-style packages like plumber, fiery, and OpenCPU.
+
 We can decompose the stack trace handling in Shiny into three parts: **capturing**, **denoising**, and **formatting**.
 
 ## Capturing
@@ -188,3 +190,47 @@ The second insight Hadley had was that when you're viewing these call stack tree
 While this type of pruning is inspired by `lobstr::cst`, we don't actually take a lobstr dependency, but have our own implementation in `pruneStackTrace()`.
 
 ## Formatting
+
+The stack trace formatting and printing features are much simpler than the capturing and denoising.
+
+### Offsetting
+
+In most programming languages, each line of a stack trace shows the function that's executing, along with (when possible) a filename and line number. The line number points to a location within the function, generally at or near the call that comes next in the call stack. But in R, each element of `sys.calls()` is a _call_, and the filename/line number points to the location of the call in source.
+
+For example, if the following code is in a file `test.R`:
+
+```r
+1. foo <- function() {
+2.   stop("boom")
+3. }
+4. foo()
+```
+
+The R traceback looks like:
+
+```
+6: stop("boom") at foo.R#2
+5: foo() at foo.R#4
+[snip]
+```
+
+Frame 5 of the traceback says `foo() at foo.R#4`; looking at line 4 of the code, that's the call to `foo()`, not the body of `foo`.
+
+Personally I found this less intuitive than seeing the names of executing functions, and locations within the bodies of those functions. Here's what the stack trace looks like with Shiny:
+
+```
+  12: stop
+  11: foo [~/foo.R#2]
+```
+
+We do this by simply _offsetting_ the source references by stack frame; the final frame gets no source reference.
+
+If you prefer no offsetting, you can opt out of this behavior with `options(shiny.stacktraceoffset=FALSE)`.
+
+### Stringifying
+
+Note also in the two preceding outputs, that the Shiny stack trace only includes the function name, not the arguments. I found that including the arguments was distracting and could often have large amounts of code. See the `getCallNames` function to see how this is implemented; there are also code paths for anonymous functions and delayed evaluation promises (the R kind, not the async kind).
+
+### Coloring
+
+New with Shiny 1.1, we attempt to color specific lines in the stack trace to make them more prominent, if we think R is running on a tty. In particular, we want to highlight what we believe is user code, display package functions in a neutral color, and base/recommended functions in a de-emphasized color.
