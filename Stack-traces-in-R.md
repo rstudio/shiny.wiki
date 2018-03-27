@@ -1,5 +1,3 @@
-# Stack traces in R
-
 Stack traces are a critically important tool for Shiny app authors to find sources of errors in their apps.
 
 Out of the box, R has "tracebacks", which are of limited utility for Shiny. Tracebacks contain the same information as stack traces, but they are only collected when an error hits the top-level. Exceptions that are caught before the top-level do not have any traceback information available, and since Shiny doesn't want most errors to escape to the top-level (halting the app) we need a different way to get this info.
