@@ -104,4 +104,4 @@ Here's where we remind you gently that Shiny is an open-source product, and we w
 
 ## Thank you
 
-Finally -- thank you for taking the time to read this, and to write a good bug report. It's an old open-source adage that [given enough eyeballs, all bugs are shallow](https://en.wikipedia.org/wiki/Linus%27s_Law) -- but that only holds true if those eyeballs are connected to hands that take the time to report what they're seeing! We're very grateful to the Shiny community for the many thoughtful, high-quality bug reports we receive every year.
+Finally &mdash; thank you for taking the time to read this, and to write a good bug report. It's an old open-source adage that [given enough eyeballs, all bugs are shallow](https://en.wikipedia.org/wiki/Linus%27s_Law) &mdash; but that only holds true if those eyeballs are connected to hands that take the time to report what they're seeing! We're very grateful to the Shiny community for the many thoughtful, high-quality bug reports we receive every year.
