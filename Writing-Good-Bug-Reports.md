@@ -80,7 +80,7 @@ Even if you're using the latest stable version of Shiny, your issue might alread
 
 You can always install the latest version of Shiny from GitHub using [devtools](https://github.com/r-lib/devtools) with the command `devtools::install_github("rstudio/shiny")`
 
-If you tried more than one version of Shiny, let us know every version you tried (for example: "I use Shiny 1.3.2, but I also tried `92d32cb` from GitHub nd saw the problem there too.").
+If you tried more than one version of Shiny, let us know every version you tried (for example: "I use Shiny 1.3.2, but I also tried `92d32cb` from GitHub and saw the problem there too.").
 
 And if your bug reproduces in the latest stable version but does not reproduce in a newer build, it's probably not worth filing. Unless the issue is urgent enough to be backported (this is rare), it will probably be closed as "already fixed".
 
