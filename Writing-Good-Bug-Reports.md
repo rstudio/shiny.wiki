@@ -17,7 +17,7 @@ When you're having a problem with a Shiny application, there are a number of pla
 1. Your own R code
 1. Code in another R package you're using
 1. R itself
-1. The RStudio IDE
+1. Ephemeral networking problems
 
 For this reason, we get many bug reports for Shiny which turn out not to have anything to do with Shiny itself. We help here where we can, but many of these reports don't go anywhere. To try to avoid filing them, the most helpful question you can ask yourself is:
 
