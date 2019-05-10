@@ -29,13 +29,13 @@ Most feature requests only describe solutions -- that is, a specific product imp
 
 Make your feature request better by describing the problem you are facing, and only then proposing the feature request as one solution to that problem. You might find that the Shiny team (or another user) proposes a different solution you hadn't thought of.
 
-Solution Only
+### Solution Only
 
 > Make it so I can drop `.csv` files on the page.
 
-Problem and Solution
+### Problem and Solution
 
-> Users of my application need to upload `.csv` files, and they'd save a lot of time if they could drag files anywhere on the page instead of needing to find an individual `fileInput`.
+> Users of my application frequently need to upload `.csv` files and waste significant time finding the individual `fileInput` in the app each time. If they could the drop files anywhere on the page they would save a lot of time.
 
 ## Link to examples and research
 
@@ -55,7 +55,7 @@ There's no need to decorate the title of your issue with words like Enhancement 
 
 > [ENHANCEMENT] Icons are missing, need to upgrade FontAwesome to add more icons 
 
-Good title
+### Good title
 
 > Upgrade FontAwesome
 
