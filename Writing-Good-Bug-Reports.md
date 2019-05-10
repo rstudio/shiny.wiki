@@ -23,9 +23,15 @@ For this reason, we get many bug reports for Shiny which turn out not to have an
 
 ## What makes the bug occur?
 
-### Minimal
+### Minimal Example
 
-Create an example application demonstrating the problem, and try to eliminate any code that isn't really necessary to make the bug happen. Most bugs can be demonstrated with a small amount of code, and there's a certain kind of fun in trying to find the most elegant way to reproduce them.
+**Create a minimal example application demonstrating the problem**, and try to eliminate any code that isn't really necessary to make the bug happen. Most bugs can be demonstrated with a small amount of code, and there's a certain kind of fun in trying to find the most elegant way to reproduce them.
+
+**A minimal example application is the #1 absolutely most helpful thing you could possibly provide with your report, and we thank you in advance for providing one.**
+
+For step-by-step instructions on exactly how to create such an example, please see our Community post on the topic:
+
+[Shiny debugging and reprex guide](https://community.rstudio.com/t/shiny-debugging-and-reprex-guide/10001)
 
 ### Self-contained
 
