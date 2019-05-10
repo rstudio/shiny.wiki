@@ -1,4 +1,4 @@
-Do you have an idea for making Shiny better? We'd love to hear about it! Here are some tips from the product team on writing good feature requests.
+Do you have an idea for making Shiny better? We'd love to hear about it! Here are some tips from the Shiny team on writing good feature requests.
 
 ## Make sure it's unique
 
