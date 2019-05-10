@@ -2,7 +2,7 @@ Do you have an idea for making Shiny better? We'd love to hear about it! Here ar
 
 ## Make sure it's unique
 
-Your first job when filing a feature request is to make sure that it isn't already filed. We get feature requests every day, so there's a reasonable chance that someone else has had the same idea; just search our issue list! Feature requests are marked with the `Type: Enhancement` tag. Here are our most popular requests:
+Your first job when filing a feature request is to make sure that it isn't already filed. We get feature requests frequently, so there's a reasonable chance that someone else has had the same idea; just search our issue list! Feature requests are marked with the `Type: Enhancement` tag. Here are our most popular requests:
 
 [Open Shiny Feature Requests](https://github.com/rstudio/shiny/issues?q=is%3Aopen+is%3Aissue+label%3A%22Type%3A+Enhancement+%3Abulb%3A%22+sort%3Areactions-%2B1-desc)
 
