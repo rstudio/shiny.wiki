@@ -29,9 +29,7 @@ For this reason, we get many bug reports for Shiny which turn out not to have an
 
 **A minimal example application is the #1 absolutely most helpful thing you could possibly provide with your report, and we thank you in advance for providing one.**
 
-For step-by-step instructions on exactly how to create such an example, please see our Community post on the topic:
-
-[Shiny debugging and reprex guide](https://community.rstudio.com/t/shiny-debugging-and-reprex-guide/10001)
+For step-by-step instructions on exactly how to create such an example, please see our Community post on the topic: [Shiny debugging and reprex guide](https://community.rstudio.com/t/shiny-debugging-and-reprex-guide/10001)
 
 ### Self-contained
 
